@@ -884,6 +884,28 @@ main.wrap.enter > * { animation-duration: .3s; animation-timing-function: var(--
 body { padding-top: env(safe-area-inset-top); }
 #ov { padding-top: env(safe-area-inset-top); }
 html, body { overscroll-behavior: none; }
+
+/* ---------- באנר זכייה ---------- */
+#troov { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 40%, rgba(40,28,6,.82), rgba(4,6,12,.94)); animation: trofade .35s ease both; }
+@keyframes trofade { from { opacity: 0; } }
+.tro-card { position: relative; width: min(340px, 92vw); display: grid; justify-items: center; gap: 6px; text-align: center; padding: 18px 18px 20px; color: #fff; animation: tropop .6s cubic-bezier(.2,1.4,.4,1) both .1s; }
+@keyframes tropop { from { transform: scale(.4) translateY(40px); opacity: 0; } }
+.tro-rays { position: absolute; top: -10px; left: 50%; width: 520px; height: 520px; margin-left: -260px; z-index: -1; background: repeating-conic-gradient(from 0deg, rgba(255,224,138,.22) 0 8deg, rgba(255,224,138,0) 8deg 22deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); animation: trospin 18s linear infinite; }
+@keyframes trospin { to { transform: rotate(360deg); } }
+.tro-art { filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(255,214,110,.45)); animation: trofloat 3s ease-in-out infinite .7s; }
+@keyframes trofloat { 50% { transform: translateY(-8px); } }
+.tro-k { font-weight: 800; font-size: 14px; color: #FFE08A; letter-spacing: .5px; }
+.tro-card h2 { margin: 0; font-size: 34px; line-height: 1.05; color: #fff; text-shadow: 0 2px 18px rgba(255,200,80,.45); }
+.tro-card p { margin: 0 0 10px; color: rgba(255,255,255,.8); font-size: 15px; }
+.tro-card .btn { min-width: 180px; background: linear-gradient(180deg, #FFEAA8, #F2BE45); color: #1A1405; }
+.tro-conf { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tro-conf i { position: absolute; top: -20px; left: var(--x); width: 8px; height: 14px; background: var(--c); border-radius: 2px; transform: rotate(var(--r)); animation: trofall 2.8s linear var(--d) infinite; }
+@keyframes trofall { to { transform: translateY(110vh) rotate(calc(var(--r) + 540deg)); } }
+@media (prefers-reduced-motion: reduce) { .tro-rays, .tro-art, .tro-conf i { animation: none; } }
+
+/* מראה שידור: וינייטה ודירוג צבע עדין מעל התלת-ממד */
+.w3vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 120% 90% at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,.38) 100%), linear-gradient(180deg, rgba(255,236,200,.05), rgba(0,0,0,0) 40%, rgba(0,20,40,.08)); }
+
 </style>
 <script>window.PWA = true;
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
@@ -5341,8 +5363,24 @@ const CLUB_COLORS = {
   'ברונדבי': ['#FFD100', '#0055A4'], 'לוגאנו': ['#111111', '#FFFFFF'], 'פאפוס': ['#0055A4', '#FFFFFF'], 'הארטס': ['#7A263A', '#FFFFFF'], 'אפואל': ['#FFD100', '#0055A4'],
   'אומוניה': ['#00843D', '#FFFFFF'], 'רוזנבורג': ['#FFFFFF', '#111111'], 'סלובאן ברטיסלבה': ['#74B3E3', '#FFFFFF'], 'אברדין': ['#E30613', '#FFFFFF'], 'היברניאן': ['#00843D', '#FFFFFF'],
   'שמרוק רוברס': ['#00843D', '#FFFFFF'], 'HJK הלסינקי': ['#0055A4', '#FFFFFF'],
-  'ישראל': ['#0038B8', '#FFFFFF'],
+  // נבחרות: [חולצת בית, צבע משני, חולצת חוץ]
+  'ישראל': ['#FFFFFF', '#0038B8', '#0038B8'], 'ספרד': ['#C60B1E', '#FFC400', '#F2E6C9'], 'צרפת': ['#1D2D5B', '#FFFFFF', '#FFFFFF'], 'אנגליה': ['#FFFFFF', '#1D2D5B', '#C8102E'], 'ארגנטינה': ['#75AADB', '#FFFFFF', '#1D2D5B'],
+  'ברזיל': ['#FFDF00', '#009C3B', '#1F4AA8'], 'פורטוגל': ['#C8102E', '#00663A', '#FFFFFF'], 'גרמניה': ['#FFFFFF', '#111111', '#8E1F5E'], 'הולנד': ['#F36C21', '#FFFFFF', '#1D2D5B'], 'איטליה': ['#0066B3', '#FFFFFF', '#FFFFFF'],
+  'בלגיה': ['#C8102E', '#FFD100', '#FFFFFF'], 'קרואטיה': ['#FFFFFF', '#E30613', '#1D2D5B'], 'אורוגוואי': ['#7BAFD4', '#111111', '#FFFFFF'], 'מרוקו': ['#C1272D', '#006233', '#FFFFFF'], 'קולומביה': ['#FCD116', '#003893', '#1D2D5B'],
+  'דנמרק': ['#C8102E', '#FFFFFF', '#FFFFFF'], 'שווייץ': ['#D52B1E', '#FFFFFF', '#FFFFFF'], 'טורקיה': ['#E30A17', '#FFFFFF', '#FFFFFF'], 'אוסטריה': ['#ED2939', '#FFFFFF', '#FFFFFF'], 'נורווגיה': ['#BA0C2F', '#FFFFFF', '#FFFFFF'],
+  'יפן': ['#1D2D7A', '#FFFFFF', '#FFFFFF'], 'ארצות הברית': ['#FFFFFF', '#1D2D5B', '#1D2D5B'], 'מקסיקו': ['#006847', '#FFFFFF', '#FFFFFF'], 'סרביה': ['#C6363C', '#FFFFFF', '#FFFFFF'], 'אוקראינה': ['#FFD500', '#005BBB', '#005BBB'],
+  'פולין': ['#FFFFFF', '#DC143C', '#DC143C'], 'שוודיה': ['#FECC02', '#006AA7', '#006AA7'], 'סקוטלנד': ['#1D2D5B', '#FFFFFF', '#FFFFFF'], 'יוון': ['#0D5EAF', '#FFFFFF', '#FFFFFF'], 'הונגריה': ['#CE2939', '#FFFFFF', '#FFFFFF'],
+  'ויילס': ['#C8102E', '#FFFFFF', '#FFD100'], 'סלובקיה': ['#FFFFFF', '#0B4EA2', '#0B4EA2'], 'סלובניה': ['#FFFFFF', '#00843D', '#0055A4'], 'רומניה': ['#FCD116', '#002B7F', '#002B7F'], 'גאורגיה': ['#FFFFFF', '#E30613', '#E30613'],
+  'אירלנד': ['#169B62', '#FFFFFF', '#FFFFFF'], 'אלבניה': ['#E41E20', '#111111', '#111111'], 'איסלנד': ['#02529C', '#FFFFFF', '#FFFFFF'], 'בוסניה': ['#002395', '#FECB00', '#FFFFFF'], 'פינלנד': ['#FFFFFF', '#002F6C', '#002F6C'],
+  'צפון מקדוניה': ['#D20000', '#FFE600', '#FFFFFF'], 'בולגריה': ['#FFFFFF', '#00966E', '#D62612'], 'מונטנגרו': ['#C40308', '#D4AF37', '#FFFFFF'], 'קוסובו': ['#244AA5', '#FFFFFF', '#FFFFFF'], 'ארמניה': ['#D90012', '#0033A0', '#FFFFFF'],
+  'קזחסטן': ['#00AFCA', '#FEC50C', '#FFFFFF'], 'קפריסין': ['#0055A4', '#FFFFFF', '#FFFFFF'], 'לוקסמבורג': ['#EF3340', '#FFFFFF', '#FFFFFF'], 'ליטא': ['#FDB913', '#006A44', '#006A44'], 'לטביה': ['#9E3039', '#FFFFFF', '#FFFFFF'],
+  'איי פארו': ['#FFFFFF', '#0065BD', '#0065BD'], 'מולדובה': ['#0046AE', '#FFD200', '#FFFFFF'], 'אסטוניה': ['#0072CE', '#111111', '#FFFFFF'], 'סנגל': ['#FFFFFF', '#00853F', '#00853F'], 'אקוודור': ['#FFD100', '#034EA2', '#034EA2'],
+  'דרום קוריאה': ['#C8102E', '#111111', '#FFFFFF'], 'ניגריה': ['#008751', '#FFFFFF', '#FFFFFF'], 'חוף השנהב': ['#FF8200', '#009A44', '#FFFFFF'], "אלג'יריה": ['#FFFFFF', '#006233', '#006233'], 'פרגוואי': ['#D52B1E', '#FFFFFF', '#0038A8'],
+  'אוסטרליה': ['#FFCD00', '#00843D', '#00843D'], 'מצרים': ['#C8102E', '#FFFFFF', '#FFFFFF'], 'איראן': ['#FFFFFF', '#239F40', '#DA0000'], "צ'ילה": ['#D52B1E', '#0039A6', '#FFFFFF'], 'קנדה': ['#D80621', '#FFFFFF', '#FFFFFF'],
+  'תוניסיה': ['#E70013', '#FFFFFF', '#FFFFFF'], 'גאנה': ['#FFFFFF', '#111111', '#CE1126'], 'פרו': ['#FFFFFF', '#D91023', '#D91023'], 'ערב הסעודית': ['#FFFFFF', '#006C35', '#006C35'], 'קוסטה ריקה': ['#CE1126', '#002B7F', '#FFFFFF'], 'קטאר': ['#8A1538', '#FFFFFF', '#FFFFFF'],
 };
+// חולצות חוץ מוכרות (כשהצבע המשני לא מתאים לחולצת חוץ)
+const AWAY_KIT = { 'ברצלונה': '#F3D03E', 'ריאל מדריד': '#1D2D5B', 'באיירן מינכן': '#FFFFFF', 'ליברפול': '#FFFFFF', "מנצ'סטר יונייטד": '#FFFFFF', 'ארסנל': '#F2E6C9', "צ'לסי": '#FFFFFF', 'יובנטוס': '#F3D03E', 'מילאן': '#FFFFFF', 'אינטר': '#FFFFFF', 'מכבי תל אביב': '#0038A8', 'מכבי חיפה': '#FFFFFF', 'הפועל באר שבע': '#FFFFFF', 'בית"ר ירושלים': '#111111' };
 
 // ===== תת-יכולות =====
 const SUBS = {
@@ -5609,6 +5647,15 @@ const FXN = {
     ['להשתיק את הקהל של היריב', [[5, 'שקט באצטדיון. התקשורת אוהבת את זה.', { fame: 2, fans: 4, media: -1 }], [3, 'השופט לא אהב את זה. כרטיס צהוב.', { fans: 3, yel: 1 }], [2, 'הקהל של היריב לא שוכח. גם לא הכותרות.', { media: -4, fame: 2 }]]],
     ['הקדשה למשפחה', [[10, 'נשיקה לשמיים והקדשה להורים. ריגשת את כולם.', { media: 3, mor: 3 }]]],
     ['ריקוד ויראלי', [[6, 'הריקוד מסתובב בכל הרשתות.', { fol: 0.06, fame: 1 }], [4, 'חבריך לקבוצה הצטרפו. הכימיה בשמיים.', { fol: 0.03, chem: 4 }]]],
+    ['גלישה על הברכיים לפינה', [[8, 'גלישה של עשרה מטרים על הדשא, והצלמים תפסו הכל.', { fans: 3, fol: 0.03 }], [2, 'הדשא היה רטוב. גלשת ישר לשלט הפרסום. כולם צוחקים, גם אתה.', { fol: 0.05, chem: 2 }]]],
+    ['מטוס לאורך הקו', [[10, 'זרועות פתוחות וריצה לאורך הקו. הקהל ממריא איתך.', { fans: 3, fol: 0.02 }]]],
+    ['להצביע על השם בגב', [[6, 'אתה מצביע על השם שלך. זו הצהרה.', { fame: 2, fans: 2 }], [4, 'חלק אהבו, חלק אמרו שזה יהיר.', { fame: 2, media: -1 }]]],
+    ['לנשק את הסמל', [[8, 'נשיקה לסמל. האוהדים לא ישכחו את זה.', { fans: 5 }], [2, 'האוהדים זוכרים שדיברת על מעבר בקיץ. חצי יציע שורק.', { fans: -1, media: 1 }]]],
+    ['חגיגה עם כל הקבוצה', [[10, 'כולם על כולם, כולל השחקנים מהספסל. ככה בונים קבוצה.', { chem: 5, trust: 1 }]]],
+    ['לב לאוהדים', [[10, 'יד על הלב ולב באצבעות ליציע.', { fans: 3, media: 2 }]]],
+    ['להוריד את החולצה', [[4, 'החולצה באוויר, היציע משתולל.', { fans: 5, fol: 0.04, yel: 1 }], [6, 'השופט שולף צהוב. היה שווה את זה?', { fans: 3, yel: 1 }]]],
+    ['קפיצה עם סיבוב באוויר', [[8, 'קפיצה, סיבוב, נחיתה מושלמת. הסרטון כבר בכל מקום.', { fol: 0.05, fame: 1 }], [2, 'הנחיתה הייתה פחות מושלמת. הקרסול בסדר, הגאווה פחות.', { fol: 0.04 }]]],
+    ['רגוע, כאילו כלום', [[10, 'הרמת יד אחת והלכת חזרה לחצי. קר כמו קרח.', { fame: 2, media: 1 }]]],
   ] },
   halftime: { ic: 'talk', t: 'חדר ההלבשה במחצית. הקבוצה בפיגור והראשים למטה.', o: [
     ['נאום מלהיב', [[6, 'הקבוצה יצאה לחצי השני כמו חיה פצועה.', { boost: 2 }], [4, 'מילים יפות, אבל הרגליים כבדות.', { boost: 1 }]]],
@@ -9245,7 +9292,7 @@ function buildActs(act, M) {
     G.eu.Q.forEach((q, i) => { const [h, a] = leg === 0 ? [q.a, q.b] : [q.b, q.a]; M.push(clubMatch(h, a, `מוקדמות ${COMP_NAMES[q.win]} · ${leg ? 'משחק גומלין' : 'משחק ראשון'}`, { t: 'Q', i, leg })); });
   } else if (t === 'E') {
     const r = act[1];
-    for (const c of ['UCL', 'UEL', 'UECL']) { const E = G.eu[c]; if (!E || r >= E.md) continue; rrPairs(E.order, r).forEach(([h, a]) => M.push(clubMatch(h, a, `${COMP_NAMES[c]} · שלב הליגה, משחק ${r + 1}`, { t: 'E', c }))); }
+    for (const c of ['UCL', 'UEL', 'UECL']) { const E = G.eu[c]; if (!E || r >= E.md) continue; (E.sched ? E.sched[r] : rrPairs(E.order, r)).forEach(([h, a]) => M.push(clubMatch(h, a, `${COMP_NAMES[c]} · שלב הליגה, משחק ${r + 1}`, { t: 'E', c }))); }
   } else if (t === 'K') {
     const [, st, leg] = act;
     for (const c of ['UCL', 'UEL', 'UECL']) {
@@ -9418,25 +9465,27 @@ function finalizeSlot() {
 function applyMatch(m) {
   const c = m.ctx, r = m.r;
   if (c.t === 'L') updTable(G.lg[c.lid].tab, m.h, m.a, r);
-  else if (c.t === 'Q') { const q = G.eu.Q[c.i]; if (c.leg === 0) { q.ga += r[0]; q.gb += r[1]; } else { q.gb += r[0]; q.ga += r[1]; } }
+  else if (c.t === 'Q') { const q = G.eu.Q[c.i]; if (c.leg === 0) { q.ga += r[0]; q.gb += r[1]; } else { q.gb += r[0]; q.ga += r[1]; } if (m.soW !== undefined) q.fw = m.soW === 0 ? m.h : m.a; }
   else if (c.t === 'E') updTable(G.eu[c.c].tab, m.h, m.a, r);
   else if (c.t === 'K') {
     const tie = G.eu[c.c].ko.ties[c.i];
     if (c.f) { tie.ga += r[0]; tie.gb += r[1]; } else if (c.leg === 0) { tie.gb += r[0]; tie.ga += r[1]; } else { tie.ga += r[0]; tie.gb += r[1]; }
+    if (m.soW !== undefined) { tie.fw = m.soW === 0 ? m.h : m.a; tie.so = m.so; }
   } else if (c.t === 'C') {
-    const w = r[0] > r[1] ? m.h : r[1] > r[0] ? m.a : (pens(m.hs, m.as) ? m.h : m.a);
+    const w = r[0] > r[1] ? m.h : r[1] > r[0] ? m.a : m.soW !== undefined ? (m.soW === 0 ? m.h : m.a) : (pens(m.hs, m.as) ? m.h : m.a);
     if (r[0] === r[1]) m.pen = w;
     (G.cup.win || (G.cup.win = [])).push(w);
+    const H = G.cup.hist || (G.cup.hist = []); (H[c.r] || (H[c.r] = [])).push({ h: m.h, a: m.a, r: r.slice(), w, so: m.so, pen: r[0] === r[1] });
   } else if (c.t === 'NG') {
     const g = c.g === 'nl' ? G.nat.nl : c.g === 'q' ? G.nat.q : c.g === 'y' ? G.nat.y : G.nat.tour.g;
     updTable(g.tab, m.gi[0], m.gi[1], r);
     if (c.g === 'y' && G.nat.y.i >= 6 && !G.nat.y.fin) { const Y = G.nat.y, rk = sortIds(Y.tab, [0, 1, 2, 3]); if (Object.values(Y.tab).every(t => t.p >= 6)) { Y.fin = true; const pos = rk.indexOf(0) + 1; addNews(pos <= 2 ? `${Y.names[0]} העפילה לאליפות אירופה! מקום ${pos} בבית.` : `${Y.names[0]} סיימה במקום ${pos} בבית ולא העפילה.`, pos <= 2 ? 'big' : '', 'ההתאחדות'); } }
   } else if (c.t === 'TK') {
     const tr = G.nat.tour, isr = m.isrSide === 0 ? 0 : 1, o = 1 - isr;
-    let won = r[isr] > r[o]; if (r[isr] === r[o]) { won = pens(G.nat.str, m.as); m.pen = won ? 'ISR' : 'OPP'; }
+    let won = r[isr] > r[o]; if (r[isr] === r[o]) { won = m.soW !== undefined ? m.soW === isr : pens(G.nat.str, m.as); m.pen = won ? 'ISR' : 'OPP'; }
     tr.res.push({ st: c.st, o: c.o, r, won });
     if (!won) { tr.alive = false; tr.out = c.st; tr.champ = c.st === 'F' ? c.o : null; }
-    else if (c.st === 'F') { tr.champ = 'ישראל'; tr.alive = false; tr.out = 'W'; }
+    else if (c.st === 'F') { tr.champ = 'ישראל'; tr.alive = false; tr.out = 'W'; if (m.user) trophy(tourName(tr.T), 'ישראל זוכה בטורניר!'); }
   }
 }
 function postAct(a) {
@@ -9451,7 +9500,7 @@ function postAct(a) {
   if (t === 'C') {
     const C = G.cup; if (C.winner !== null) return;
     C.alive = (C.byes || []).concat(C.win || []); C.byes = []; C.win = [];
-    if (a[1] === 4 || C.alive.length === 1) { C.winner = C.alive[0]; if (C.winner === G.p.club) addNews(`זכיתם ב${C.name}!`, 'big', 'המועדון'); }
+    if (a[1] === 4 || C.alive.length === 1) { C.winner = C.alive[0]; if (C.winner === G.p.club) { addNews(`זכיתם ב${C.name}!`, 'big', 'המועדון'); trophy(C.name, `${tName(G.p.club)} מחזיקת ${C.name}`); } }
     else if (!C.alive.includes(G.p.club) && !C.out) { C.out = true; addNews(`${tName(G.p.club)} הודחה מ${C.name}.`, 'bad', 'המועדון'); }
   }
   if (t === 'N') {
@@ -9466,19 +9515,89 @@ function postAct(a) {
     const tr = G.nat.tour; if (tr && tr.alive) { const rk = sortIds(tr.g.tab, [0, 1, 2, 3]); tr.gpos = rk.indexOf(0) + 1; if (tr.gpos > 2) { tr.alive = false; tr.out = 'G'; } addNews(tr.gpos <= 2 ? `ישראל עלתה משלב הבתים ב${tourName(tr.T)}!` : `ישראל הודחה בשלב הבתים של ${tourName(tr.T)}.`, tr.gpos <= 2 ? 'big' : 'bad', 'ההתאחדות'); }
   }
 }
+// ---------- זכיות: נכנסות לתור, והממשק מציג באנר זכייה ----------
+function troKind(t) { return /כדור הזהב/.test(t) ? 'ball' : /נעל הזהב|מלך השערים|מלך הבישולים/.test(t) ? 'boot' : /כפפת|השוער של/.test(t) ? 'glove' : /שחקן|פושקאש|הצעיר/.test(t) ? 'medal' : /ליגת האלופות/.test(t) ? 'bigcup' : /מונדיאל|יורו/.test(t) ? 'world' : /אליפות/.test(t) ? 'plate' : 'cup'; }
+function trophy(t, sub) { const q = G.troQ || (G.troQ = []), sh = G.troShown || (G.troShown = {}); const key = G.year + ':' + t; if (sh[key]) return; sh[key] = 1; q.push({ t, sub: sub || '', k: troKind(t), y: G.year }); }
 function euroDraw() {
   const Q = G.eu.Q, add = { UCL: [], UEL: [], UECL: [] };
   for (const q of Q) {
-    const aw = q.ga > q.gb || (q.ga === q.gb && pens(tStr(q.a), tStr(q.b)));
+    const aw = q.ga > q.gb || (q.ga === q.gb && (q.fw !== undefined ? q.fw === q.a : pens(tStr(q.a), tStr(q.b))));
     const w = aw ? q.a : q.b, l = aw ? q.b : q.a; add[q.win].push(w); if (q.lose) add[q.lose].push(l);
     if (q.a === G.p.club || q.b === G.p.club) addNews(w === G.p.club ? `עליתם לשלב הליגה של ${COMP_NAMES[q.win]}!` : (q.lose ? `הפסדתם במוקדמות. ממשיכים ב${COMP_NAMES[q.lose]}.` : 'הודחתם במוקדמות האירופיות.'), w === G.p.club ? 'big' : 'bad', 'אופ"א');
   }
   for (const c of ['UCL', 'UEL', 'UECL']) {
     const teams = G.eu.fix[c].concat(add[c]).slice(0, 36);
     const E = { teams, order: shuffle(teams.slice()), tab: {}, md: c === 'UECL' ? 6 : 8, ko: null };
+    const dr = euLeagueDraw(teams, c); if (dr) { E.sched = dr.sched; E.pots = dr.pots; }
     teams.forEach(i => E.tab[i] = emptyRow()); G.eu[c] = E;
     if (teams.includes(G.p.club)) G.p.euroReach = { c, st: 'LP' };
   }
+}
+// ---------- הגרלת שלב הליגה (כמו באופ"א): דרגים לפי חוזק, שתי יריבות מכל דרג, בלי קבוצות מאותה מדינה ----------
+const GUEST_CTRY = { 'שחטאר דונייצק': 'UKR', 'דינמו קייב': 'UKR', 'זלצבורג': 'AUT', 'שטורם גראץ': 'AUT', 'ראפיד וינה': 'AUT', 'סלטיק': 'SCO', "ריינג'רס": 'SCO', 'הארטס': 'SCO', 'אברדין': 'SCO', 'היברניאן': 'SCO',
+  'אולימפיאקוס': 'GRE', 'פאוק': 'GRE', 'פנאתינייקוס': 'GRE', 'א.א.ק אתונה': 'GRE', 'דינמו זאגרב': 'CRO', 'הכוכב האדום בלגרד': 'SRB', 'פרטיזן בלגרד': 'SRB', 'סלביה פראג': 'CZE', 'ספרטה פראג': 'CZE', 'ויקטוריה פלזן': 'CZE',
+  'קופנהגן': 'DEN', 'מידטילנד': 'DEN', 'ברונדבי': 'DEN', 'יאנג בויז': 'SUI', 'באזל': 'SUI', 'לוגאנו': 'SUI', 'בודו/גלימט': 'NOR', 'מולדה': 'NOR', 'רוזנבורג': 'NOR', 'בראן': 'NOR', 'פרנצווארוש': 'HUN', 'לודוגורץ': 'BUL',
+  'מאלמו': 'SWE', 'לגיה ורשה': 'POL', 'לך פוזנן': 'POL', 'קרבאך': 'AZE', 'פאפוס': 'CYP', 'אפואל': 'CYP', 'אומוניה': 'CYP', 'סלובאן ברטיסלבה': 'SVK', 'שמרוק רוברס': 'IRL', 'HJK הלסינקי': 'FIN' };
+function clubCtry(i) { const l = G.tl[i]; return l === 'GST' || !LDEF[l] ? (GUEST_CTRY[TEAM_NAMES[i]] || 'G' + i) : LDEF[l].country; }
+// מחזיר את לוח המשחקים: מערך של מחזורים, בכל מחזור זוגות [בית, חוץ]. null אם לא הצליח (ואז נשאר הלוח הישן)
+function euLeagueDraw(teams, c) {
+  if (teams.length !== 36) return null;
+  const k = c === 'UECL' ? 6 : 4, per = c === 'UECL' ? 1 : 2, sz = 36 / k, R = k * per;
+  const sorted = teams.slice().sort((a, b) => tStr(b) - tStr(a)), pots = []; for (let i = 0; i < k; i++) pots.push(sorted.slice(i * sz, (i + 1) * sz));
+  const C = {}; teams.forEach(t => C[t] = clubCtry(t));
+  const ok = (a, b) => a !== b && C[a] !== C[b];
+  for (let att = 0; att < 400; att++) {
+    const E = new Set(), key = (a, b) => a < b ? a + ',' + b : b + ',' + a, adj = {}; teams.forEach(t => adj[t] = []);
+    const add = (a, b) => { E.add(key(a, b)); adj[a].push(b); adj[b].push(a); };
+    let fail = false;
+    for (let i = 0; i < k && !fail; i++) for (let j = i; j < k && !fail; j++) {
+      const A = pots[i], B = pots[j];
+      if (i === j) { // בתוך הדרג: מעגל (שתי יריבות) או זוגות (יריבה אחת)
+        let done = false;
+        for (let g = 0; g < 200 && !done; g++) {
+          const o = shuffle(A.slice());
+          if (per === 2) { if (o.every((x, q) => ok(x, o[(q + 1) % o.length]) && !E.has(key(x, o[(q + 1) % o.length])))) { o.forEach((x, q) => add(x, o[(q + 1) % o.length])); done = true; } }
+          else { let good = true; for (let q = 0; q < o.length; q += 2) if (!ok(o[q], o[q + 1])) good = false; if (good) { for (let q = 0; q < o.length; q += 2) add(o[q], o[q + 1]); done = true; } }
+        }
+        if (!done) fail = true;
+      } else { // בין שני דרגים: per זיווגים מלאים, בלי לחזור על אותה יריבה
+        for (let m = 0; m < per && !fail; m++) {
+          let done = false;
+          for (let g = 0; g < 300 && !done; g++) { const o = shuffle(B.slice()); if (A.every((x, q) => ok(x, o[q]) && !E.has(key(x, o[q])))) { A.forEach((x, q) => add(x, o[q])); done = true; } }
+          if (!done) fail = true;
+        }
+      }
+    }
+    if (fail) continue;
+    // חלוקה למחזורים: בכל מחזור כל קבוצה משחקת פעם אחת
+    const left = {}, rounds = []; teams.forEach(t => left[t] = new Set(adj[t]));
+    let steps = 0;
+    const matchRound = () => {
+      const free = new Set(teams), out = [];
+      const rec = () => {
+        if (++steps > 20000) return false;
+        if (!free.size) return true;
+        let best = null, bo = null; for (const t of free) { const opts = [...left[t]].filter(x => free.has(x)); if (!best || opts.length < bo.length) { best = t; bo = opts; } }
+        if (!bo.length) return false;
+        for (const o of shuffle(bo)) { free.delete(best); free.delete(o); out.push([best, o]); if (rec()) return true; out.pop(); free.add(best); free.add(o); }
+        return false;
+      };
+      return rec() ? out : null;
+    };
+    for (let r = 0; r < R; r++) { steps = 0; const m = matchRound(); if (!m) { fail = true; break; } m.forEach(([a, b]) => { left[a].delete(b); left[b].delete(a); }); rounds.push(m); }
+    if (fail) continue;
+    // בית וחוץ: חצי מהמשחקים בבית לכל קבוצה (מעגל אוילר על הגרף, כל הדרגות זוגיות)
+    const home = {}; teams.forEach(t => home[t] = 0);
+    const ea = {}; teams.forEach(t => ea[t] = []); const ed = []; rounds.forEach((m, r) => m.forEach(([a, b], q) => { const id = ed.length; ed.push({ a, b, r, q, used: false }); ea[a].push(id); ea[b].push(id); }));
+    const ptr = {}; teams.forEach(t => ptr[t] = 0);
+    for (const st of teams) {
+      const stack = [st];
+      while (stack.length) { const v = stack[stack.length - 1]; while (ptr[v] < ea[v].length && ed[ea[v][ptr[v]]].used) ptr[v]++; if (ptr[v] === ea[v].length) { stack.pop(); continue; } const e = ed[ea[v][ptr[v]]]; e.used = true; const w = e.a === v ? e.b : e.a; e.h = v; e.w = w; stack.push(w); }
+    }
+    const sched = rounds.map(() => []); for (const e of ed) sched[e.r].push([e.h, e.w]);
+    return { sched, pots };
+  }
+  return null;
 }
 function buildPO(c) {
   const E = G.eu[c], rk = sortIds(E.tab, E.teams, tStr); E.rank = rk; E.top8 = rk.slice(0, 8);
@@ -9490,11 +9609,11 @@ function buildPO(c) {
 function resolveKO(c) {
   const E = G.eu[c], st = E.ko.st, w = [];
   for (const t of E.ko.ties) {
-    const aw = t.ga > t.gb || (t.ga === t.gb && pens(tStr(t.a), tStr(t.b))); if (t.ga === t.gb) t.pen = true;
+    const aw = t.ga > t.gb || (t.ga === t.gb && (t.fw !== undefined ? t.fw === t.a : pens(tStr(t.a), tStr(t.b)))); if (t.ga === t.gb) t.pen = true;
     t.w = aw ? t.a : t.b; w.push(t.w);
     if (t.a === G.p.club || t.b === G.p.club) {
       const nxt = { PO: 'R16', R16: 'QF', QF: 'SF', SF: 'F', F: 'W' }[st];
-      if (t.w === G.p.club) { G.p.euroReach = { c, st: nxt }; addNews(st === 'F' ? `זכיתם ב${COMP_NAMES[c]}!` : `עליתם ל${KO_NAMES[nxt]} של ${COMP_NAMES[c]}.`, st === 'F' ? 'big' : 'good', 'אופ"א'); }
+      if (t.w === G.p.club) { G.p.euroReach = { c, st: nxt }; addNews(st === 'F' ? `זכיתם ב${COMP_NAMES[c]}!` : `עליתם ל${KO_NAMES[nxt]} של ${COMP_NAMES[c]}.`, st === 'F' ? 'big' : 'good', 'אופ"א'); if (st === 'F') trophy(COMP_NAMES[c], `${tName(G.p.club)} אלופת אירופה`); }
       else addNews(`הודחתם מ${COMP_NAMES[c]} ב${KO_NAMES[st]}.`, 'bad', 'אופ"א');
     }
   }
@@ -9728,6 +9847,31 @@ function buildMoment(L, id, chain) {
   });
   return { id, sc, t: txt, opts, chain: !!chain, att, v: vars };
 }
+// מצבים שהטקסט שלהם מניח תוצאה או דקה: מופיעים רק כשזה נכון במשחק עצמו
+// d: up = אתם מובילים, down = בפיגור, level = תיקו. min: מהדקה הזו והלאה
+const SCN_COND = {
+  tempo: { d: 'up', min: 55 }, killgame: { d: 'up', min: 70 }, leaddefend: { d: 'up', min: 55 }, cbflood: { d: 'up', min: 80 }, gkleadhold: { d: 'up', min: 65 },
+  allin: { d: 'down', min: 70 }, latecorner: { d: 'down', min: 82 }, cbup: { d: 'down', min: 80 }, gkchasing: { d: 'down', min: 70 }, keeperup: { d: 'down', min: 86 }, timewaste: { d: 'down', min: 55 },
+  lastball: { d: 'level', min: 88 }, winglate: { d: 'level', min: 75 }, gklastcross: { d: 'level', min: 82 },
+  cramp: { min: 70 }, tired: { min: 60 }, halftime: { d: 'down' }
+};
+function momentOk(L, id) {
+  const c = SCN_COND[id]; if (!c) return true;
+  const d = L.sc[L.side] - L.sc[1 - L.side];
+  if (c.min && L.min < c.min) return false;
+  if (c.d === 'up' && d <= 0) return false; if (c.d === 'down' && d >= 0) return false; if (c.d === 'level' && d !== 0) return false;
+  return true;
+}
+// אם המצב שתוכנן לדקה הזו כבר לא מתאים לתוצאה, מחליפים אותו במצב שכן מתאים (קודם כאלה שתלויים בתוצאה הנוכחית)
+function momentFit(L, id) {
+  if (momentOk(L, id)) return id;
+  const any = !!(SCN[id] && SCN[id].any), recent = new Set(G.scnLog || []);
+  const pool = Object.keys(SCN).filter(k => (any ? SCN[k].any : scenWeight(k) > 0 && !SCN[k].any) && momentOk(L, k));
+  const fresh = pool.filter(k => !recent.has(k)), cond = fresh.filter(k => SCN_COND[k]);
+  const from = cond.length && rnd() < 0.5 ? cond : fresh.length ? fresh : pool;
+  if (!from.length) return null;
+  return any ? pick(from) : wpick(from, k => scenWeight(k)) || pick(from);
+}
 function scenWeight(id) { const sc = SCN[id]; if (!sc.w) return 0; const m = sc.w.match(new RegExp('(?:^| )' + G.p.pos + '(\\d)')); return m ? +m[1] : 0; }
 function startLive() {
   const st = G.slotState, m = st.M[st.ui], role = G.pending.role, p = G.p, o = OVR();
@@ -9751,7 +9895,7 @@ function startLive() {
   }
   const adjOwn = momCount * (grp === 'ATT' ? 0.17 : grp === 'MID' ? 0.11 : grp === 'GK' ? 0.02 : 0.04), adjOpp = momCount * (grp === 'GK' ? 0.36 : grp === 'DEF' ? 0.14 : grp === 'MID' ? 0.09 : 0.02);
   if (side === 0) { lh = Math.max(0.12, lh - adjOwn); la = Math.max(0.08, la - adjOpp); } else { la = Math.max(0.12, la - adjOwn); lh = Math.max(0.08, lh - adjOpp); }
-  L.opp = oppS + 2;
+  L.opp = oppS + 2; L.lam = [lh, la]; L.ko = koKind(m);
   L.possH = clamp(50 + (hs - as) * 0.7, 32, 68);
   const push = (min, e) => (L.ev[min] || (L.ev[min] = [])).push(e);
   for (let k = poisson(lh); k > 0; k--) push(ri(1, 90), { t: 'goal', s: 0 });
@@ -9783,12 +9927,14 @@ function scoreTxt(L) { return scoreLine(L.m.hn, L.m.an, L.sc); }
 function say(L, x, k) { L.lines.push({ m: L.min, x, k: k || '' }); }
 function fx(L, e) { if (!L.fx) return; e.n = L.lines.length; e.sc = L.sc.slice(); e.sh = L.sh.slice(); e.min = L.min; L.fx.push(e); }
 function goalFor(L, s, txt, k) {
+  if (L.so) { L.so.flag = true; fx(L, { t: 'goal', s, k: 'so' }); say(L, s === L.side ? 'גול בפנדל!' : `${teamName(L, s)} כובשת.`, s === L.side ? 'goal' : 'goalx'); return; }
   if (s !== L.side && L.gk && L.u.on) L.u.ga++;
   if (L.h2h && s !== L.side && !txt && rnd() < 0.42) { L.rivG = (L.rivG || 0) + 1; txt = `שער! ${G.rival.n} כובש ל${teamName(L, s)}.`; } L.sc[s]++; L.stats[s]++; L.sh[s]++; L.ball = s === 0 ? 5 : 95; L.flash = s; fx(L, { t: 'goal', s, k: k || 'open' }); say(L, `${txt || `שער! ${teamName(L, s)} כובשת.`} (${scoreTxt(L)})`, s === L.side ? 'goal' : 'goalx'); }
 function tx(L, key) { return fill(pick(OUT_TXT[key]), Object.assign({}, L.cur0 || {}, { n: G.p.name, t: teamName(L, L.side), o: teamName(L, 1 - L.side) })); }
 function liveStep(L) {
   if (L.done) return null;
   if (L.cur) return L.cur;
+  if (L.so) return soStep(L);
   L.min++; const min = L.min, p = G.p, us = L.side;
   L.flash = null; L.ball = clamp(L.ball + (50 - L.ball) * 0.3 + (rnd() - 0.5) * 30, 8, 92);
   if (L.u.inM === min) { L.u.on = true; fx(L, { t: 'subin' }); say(L, 'אתה נכנס למגרש.', 'you'); }
@@ -9814,9 +9960,81 @@ function liveStep(L) {
   }
   if (L.u.outM === min && min < 90 && L.u.on) { L.u.on = false; fx(L, { t: 'subout' }); say(L, 'אתה מוחלף. מחיאות כפיים מהיציע.', 'you'); }
   if (L.u.on && !L.tiredDone && min >= 60 && min <= 85 && p.fit - min / 90 * 24 * (1 - perkV('engine') / 100) < 28) { L.tiredDone = true; L.cur = buildMoment(L, 'tired'); return L.cur; }
-  const mo = L.mom[min];
-  if (mo && L.u.on) { delete L.mom[min]; L.cur = buildMoment(L, mo); return L.cur; }
-  if (min >= 90) { fx(L, { t: 'ft' }); say(L, `שריקת הסיום. ${scoreTxt(L)}.`, 'info'); L.done = true; }
+  const mo0 = L.mom[min];
+  if (mo0 && L.u.on) { delete L.mom[min]; const mo = momentFit(L, mo0); if (mo) { L.cur = buildMoment(L, mo); return L.cur; } }
+  if (min === 90 && L.ko && koTied(L)) { startExtra(L); return null; }
+  if (min === 120 && L.et) { if (koTied(L)) { startShootout(L); return null; } fx(L, { t: 'ft' }); say(L, `סוף ההארכה. ${scoreTxt(L)}.`, 'info'); L.done = true; return null; }
+  if (min >= 90 && !L.et) { fx(L, { t: 'ft' }); say(L, `שריקת הסיום. ${scoreTxt(L)}.`, 'info'); L.done = true; }
+  return null;
+}
+// ---------- הארכה ופנדלים: ממשיכים לשחק ----------
+// משחק שחייב מנצח: גביע, נוקאאוט אירופי (גמר או משחק גומלין), מוקדמות (גומלין), נוקאאוט בטורניר נבחרות
+function koKind(m) { const c = m.ctx || {}; return c.t === 'C' || c.t === 'TK' || (c.t === 'K' && (c.f || c.leg === 1)) || (c.t === 'Q' && c.leg === 1); }
+// תוצאה מצטברת (במשחקי גומלין כולל המשחק הראשון), מנקודת מבט של הבית במשחק הזה
+function koAgg(L) {
+  const m = L.m, c = m.ctx, s = L.sc;
+  if (c.t === 'K' && !c.f) { const t = G.eu[c.c].ko.ties[c.i]; return [t.ga + s[0], t.gb + s[1]]; }
+  if (c.t === 'Q') { const q = G.eu.Q[c.i]; return [q.gb + s[0], q.ga + s[1]]; }
+  return s.slice();
+}
+function koTied(L) { const a = koAgg(L); return a[0] === a[1]; }
+function startExtra(L) {
+  L.et = true; fx(L, { t: 'ht', et: 1 });
+  const agg = L.m.ctx.t === 'K' && !L.m.ctx.f || L.m.ctx.t === 'Q';
+  say(L, agg ? `90 דקות. ${scoreTxt(L)}, ובמצטבר שוויון. הולכים להארכה!` : `90 דקות, ${scoreTxt(L)}. הולכים להארכה!`, 'info');
+  const [lh, la] = L.lam || [1.2, 1.2], push = (mm, e) => (L.ev[mm] || (L.ev[mm] = [])).push(e);
+  for (let k = poisson(lh / 3); k > 0; k--) push(ri(92, 120), { t: 'goal', s: 0 });
+  for (let k = poisson(la / 3); k > 0; k--) push(ri(92, 120), { t: 'goal', s: 1 });
+  for (let k = poisson((lh + la) * 0.5); k > 0; k--) push(ri(92, 119), { t: 'chance', s: rnd() < lh / (lh + la) ? 0 : 1 });
+  if (L.u.outM === 90) L.u.outM = 120;
+  // רגע אחד שלך בהארכה (ושניים אם אתה חלוץ)
+  if (L.u.on) {
+    const ids = Object.keys(SCN).filter(k => scenWeight(k) > 0 && !SCN[k].any), n = POS[G.p.pos].grp === 'ATT' ? 2 : 1, used = new Set();
+    for (let k = 0; k < n; k++) { let mm; do { mm = ri(95, 118); } while (used.has(mm)); used.add(mm); L.mom[mm] = wpick(ids, i => scenWeight(i)) || 'midspace'; }
+  }
+}
+function startShootout(L) {
+  const us = L.side, onP = L.u.on, gk = L.gk;
+  // הבועט שלך: חלוץ או מומחה פנדלים ראשונים, אחרים בהמשך. שוער פוגש את כל הבעיטות של היריבה
+  const slot = hasPerk('penalty') || POS[G.p.pos].grp === 'ATT' ? 0 : POS[G.p.pos].grp === 'MID' ? ri(1, 3) : ri(3, 4);
+  L.so = { k: [[], []], first: rnd() < 0.5 ? 0 : 1, turn: 0, mySlot: onP && !gk ? slot : -1, gkMe: onP && gk, wait: null, done: false };
+  fx(L, { t: 'ht', so: 1 });
+  say(L, `סוף ההארכה, ${scoreTxt(L)}. דו-קרב פנדלים! ${teamName(L, L.so.first)} בועטת ראשונה.`, 'info');
+  if (L.so.mySlot >= 0) say(L, `המאמן שם אותך בבעיטה מספר ${L.so.mySlot + 1}.`, 'you');
+  else if (L.so.gkMe) say(L, 'אתה בשער לכל הבעיטות שלהם.', 'you');
+}
+function soDecided(S) {
+  const [a, b] = [S.k[0].filter(Boolean).length, S.k[1].filter(Boolean).length], na = S.k[0].length, nb = S.k[1].length;
+  if (na <= 5 && nb <= 5) { if (a + (5 - na) < b) return 1; if (b + (5 - nb) < a) return 0; if (na === 5 && nb === 5 && a !== b) return a > b ? 0 : 1; return null; }
+  if (na === nb && a !== b) return a > b ? 0 : 1;
+  return null;
+}
+function soLine(L) { const S = L.so; return `פנדלים: ${L.m.hn} ${S.k[0].filter(Boolean).length}, ${L.m.an} ${S.k[1].filter(Boolean).length}`; }
+function soStep(L) {
+  const S = L.so, us = L.side;
+  if (S.wait) { // חזרנו מהבעיטה שלך (או מהזינוק שלך)
+    if (L.cur && L.cur !== S.mo) L.cur = null; // אין ריבאונד בפנדלים
+    const side = S.wait.side; S.k[side].push(!!S.flag); S.wait = null; S.mo = null;
+    say(L, soLine(L), 'info');
+  } else {
+    const side = S.k[S.first].length === S.k[1 - S.first].length ? S.first : 1 - S.first, n = S.k[side].length;
+    const mine = side === us && n === S.mySlot, gkFace = side !== us && S.gkMe;
+    if (mine || gkFace) {
+      S.wait = { side }; S.flag = false;
+      const mo = buildMoment(L, mine ? 'pen' : 'gkpen', true);
+      mo.t = mine ? `דו-קרב פנדלים, בעיטה ${n + 1}. ${soLine(L)}. אתה ניגש לנקודה.` : `דו-קרב פנדלים, הבעיטה ה-${n + 1} של ${teamName(L, side)}. ${soLine(L)}.`;
+      S.mo = mo; L.cur = mo; return mo;
+    }
+    const str = side === 0 ? L.m.hs : L.m.as, oth = side === 0 ? L.m.as : L.m.hs, ok = rnd() < clamp(0.75 + (str - oth) / 200, 0.65, 0.85);
+    S.k[side].push(ok);
+    fx(L, { t: 'shot', s: side, r: ok ? 'goal' : pick(['save', 'miss']), so: 1 });
+    say(L, `${teamName(L, side)}: ${ok ? 'כובשת.' : pick(['השוער עוצר!', 'מחמיצה!', 'בעיטה לקורה!'])} (${S.k[0].filter(Boolean).length}:${S.k[1].filter(Boolean).length})`, side === us ? (ok ? 'goal' : 'goalx') : (ok ? 'goalx' : 'goal'));
+  }
+  const w = soDecided(S);
+  if (w !== null) {
+    S.w = w; S.done = true; L.done = true; fx(L, { t: 'ft', so: 1 });
+    say(L, `${teamName(L, w)} מנצחת בפנדלים, ${Math.max(...S.k.map(x => x.filter(Boolean).length))}:${Math.min(...S.k.map(x => x.filter(Boolean).length))}!`, w === us ? 'goal' : 'goalx');
+  }
   return null;
 }
 function goOff(L, why) { L.u.on = false; L.u.outM = L.min; fx(L, { t: 'subout', red: L.u.red }); if (why) say(L, why, 'goalx'); }
@@ -9864,7 +10082,7 @@ function resolveOut(L, type, o, scId) {
   const p = G.p, us = L.side, them = 1 - us, grp = POS[p.pos].grp;
   if (type.startsWith('N_')) { L.u.rb += 0.08; fx(L, { t: 'keep', go: 1 }); L.cur = buildMoment(L, type.slice(2), true); say(L, pick(['עברת!', 'יצאת מזה.', 'המהלך נמשך...']), 'you'); return; }
   switch (type) {
-    case 'G': L.u.g++; goalFor(L, us, tx(L, 'G'), 'me'); if (o.s === 'lon' || /מספרת|וולה|מסובבת|דייב|פננקה/.test(o.l)) { L.u.wonder = true; L.u.rb += 0.2; }
+    case 'G': if (L.so) { goalFor(L, us); L.u.rb += 0.1; break; } L.u.g++; goalFor(L, us, tx(L, 'G'), 'me'); if (o.s === 'lon' || /מספרת|וולה|מסובבת|דייב|פננקה/.test(o.l)) { L.u.wonder = true; L.u.rb += 0.2; }
       if (!L.celebrated && rnd() < 0.85) { L.celebrated = true; L.cur = buildMoment(L, 'celebrate'); } break;
     case 'A': L.u.a++; goalFor(L, us, tx(L, 'A'), 'as'); break;
     case 'AT': { const pc = 0.3 + perkLv('maestro') * 0.025 + perkLv('vision') * 0.015 + (p.sk.vis - L.opp) / 150; if (rnd() < pc) { L.u.a++; goalFor(L, us, tx(L, 'ATg'), 'as'); } else { L.u.rb += 0.08; L.sh[us]++; fx(L, { t: 'shot', s: us, as: 1, r: pick(['save', 'miss']) }); say(L, tx(L, 'ATm')); } break; }
@@ -9878,7 +10096,7 @@ function resolveOut(L, type, o, scId) {
     case 'POST': L.sh[us]++; L.u.rb -= 0.02; fx(L, { t: 'shot', s: us, me: 1, r: 'post' }); say(L, tx(L, 'POST'), 'miss'); break;
     case 'BLOCK': L.sh[us]++; L.u.rb -= 0.06; fx(L, { t: 'shot', s: us, me: 1, r: 'block' }); say(L, tx(L, 'BLOCK'), 'miss'); break;
     case 'CTR': L.u.rb -= 0.2; fx(L, { t: 'lose' }); if (rnd() < 0.32) { L.u.conc++; L.u.rb -= 0.25; goalFor(L, them, tx(L, 'CTRg'), 'ctr'); } else { L.sh[them]++; fx(L, { t: 'shot', s: them, r: pick(['save', 'block']), ctr: 1 }); say(L, tx(L, 'CTRs'), 'miss'); } break;
-    case 'CON': L.u.conc++; L.u.rb -= 0.45; fx(L, { t: 'lose' }); goalFor(L, them, tx(L, 'CON'), 'ctr'); break;
+    case 'CON': if (L.so) { goalFor(L, them); break; } L.u.conc++; L.u.rb -= 0.45; fx(L, { t: 'lose' }); goalFor(L, them, tx(L, 'CON'), 'ctr'); break;
     case 'OG': L.u.conc++; L.u.rb -= 0.6; goalFor(L, them, tx(L, 'OG'), 'og'); break;
     case 'PENC': L.u.rb -= 0.5; fx(L, { t: 'pen', s: them }); say(L, tx(L, 'PENC'), 'goalx'); if (rnd() < 0.5) addYellow(L); if (rnd() < 0.76) { L.u.conc++; goalFor(L, them, `${teamName(L, them)} מכניסה את הפנדל.`, 'pen'); } else { fx(L, { t: 'shot', s: them, r: 'save' }); say(L, 'השוער שלכם עוצר את הפנדל!', 'you'); } break;
     case 'YEL': L.u.rb -= 0.2; addYellow(L); break;
@@ -9906,7 +10124,7 @@ function resolveOut(L, type, o, scId) {
     case 'GKK': L.u.rb += 0.14; fx(L, { t: 'tackle', gk: 1 }); say(L, tx(L, 'GKK'), 'you'); break;
     case 'GKP': L.u.rb += 0.12; L.u.sv++; L.sh[them]++; fx(L, { t: 'shot', s: them, r: 'save', gk: 1, parry: 1 }); say(L, tx(L, 'GKP'), 'you'); break;
     case 'GKE': L.u.rb -= 0.8; L.u.conc++; goalFor(L, them, tx(L, 'GKE'), 'og'); break;
-    case 'PSV': L.u.rb += 0.7; L.u.sv++; L.u.psv = true; L.sh[them]++; fx(L, { t: 'shot', s: them, r: 'save', gk: 1, pen: 1 }); say(L, tx(L, 'PSV'), 'you'); break;
+    case 'PSV': if (L.so) { L.u.rb += 0.35; L.u.psv = true; fx(L, { t: 'shot', s: them, r: 'save', gk: 1, pen: 1 }); say(L, tx(L, 'PSV'), 'you'); break; } L.u.rb += 0.7; L.u.sv++; L.u.psv = true; L.sh[them]++; fx(L, { t: 'shot', s: them, r: 'save', gk: 1, pen: 1 }); say(L, tx(L, 'PSV'), 'you'); break;
     default: fx(L, { t: 'keep' }); say(L, tx(L, 'OK'));
   }
 }
@@ -9921,7 +10139,9 @@ function liveRunToEnd(L) { let g = 0; while (!L.done && g++ < 400) { const mo = 
 function liveFinish(L) {
   const p = G.p, m = L.m, us = L.side, played = L.u.inM !== null, mins = played ? L.u.outM - L.u.inM : 0;
   m.r = L.sc.slice();
-  const res = Math.sign(L.sc[us] - L.sc[1 - us]);
+  if (L.so && L.so.w !== undefined) { m.so = [L.so.k[0].filter(Boolean).length, L.so.k[1].filter(Boolean).length]; m.soW = L.so.w; }
+  if (L.et) m.et = true;
+  const res = L.so && L.so.w !== undefined ? (L.so.w === us ? 1 : -1) : Math.sign(L.sc[us] - L.sc[1 - us]);
   let rt = null;
   if (played) {
     const grp = POS[p.pos].grp;
@@ -9968,7 +10188,7 @@ function liveFinish(L) {
   const newAch = achCheck();
   G.live = null;
   finalizeSlot();
-  return { rt, g: L.u.g, a: L.u.a, motm, played, mins, res, injTxt, gk: L.gk, sv: L.u.sv, ga: L.u.ga, cs, sc: m.r, hn: m.hn, an: m.an, side: us, lbl: m.lbl, red: L.u.red, yel: L.u.yel, ach: newAch };
+  return { so: m.so, soW: m.soW, et: m.et, rt, g: L.u.g, a: L.u.a, motm, played, mins, res, injTxt, gk: L.gk, sv: L.u.sv, ga: L.u.ga, cs, sc: m.r, hn: m.hn, an: m.an, side: us, lbl: m.lbl, red: L.u.red, yel: L.u.yel, ach: newAch };
 }
 function logTeamMatch(m, u) {
   const side = m.nat ? m.isrSide : (m.h === G.p.club ? 0 : 1);
@@ -10198,7 +10418,7 @@ function seasonEnd() {
   const pos = ranks[lid].indexOf(club) + 1; sum.pos = pos; sum.lname = LDEF[lid].name;
   const playedAny = Object.values(p.ss).some(s => s.ap > 0);
   const tag = `${Y}/${String(Y + 1).slice(2)}`;
-  const T = (x) => { sum.tro.push(x); p.car.tro.push(`${x} ${tag}`); p.sp += 1; p.fame = clamp(p.fame + 2, 0, 100); };
+  const T = (x) => { sum.tro.push(x); p.car.tro.push(`${x} ${tag}`); p.sp += 1; p.fame = clamp(p.fame + 2, 0, 100); trophy(x, `עונת ${tag}`); };
   if (pos === 1 && playedAny) T(`אליפות ${LDEF[lid].name}`);
   if (lid === 'ISR2' && pos <= 2 && playedAny) sum.notes.push('עלייה לליגת העל!');
   if (G.cup.winner === club && playedAny) T(G.cup.name);
@@ -10212,7 +10432,7 @@ function seasonEnd() {
   }
   const ss = p.ss, Ls = ss.L || { ap: 0, g: 0, a: 0, rs: 0 }, avg = Ls.ap ? Ls.rs / Ls.ap : 0;
   const club3 = ['L', 'C', 'E'].reduce((o, k) => { const s = ss[k]; if (s) { o.ap += s.ap; o.g += s.g; o.a += s.a; o.rs += s.rs; o.cs += s.cs || 0; o.sv += s.sv || 0; } return o; }, { ap: 0, g: 0, a: 0, rs: 0, cs: 0, sv: 0 });
-  const A = (x) => { sum.aw.push(x); p.car.aw.push(`${x} ${tag}`); p.sp += 1; p.fame = clamp(p.fame + 3, 0, 100); };
+  const A = (x) => { sum.aw.push(x); p.car.aw.push(`${x} ${tag}`); p.sp += 1; p.fame = clamp(p.fame + 3, 0, 100); trophy(x, `תואר אישי, עונת ${tag}`); };
   const ln = LDEF[lid].name;
   const rivalG = Math.round(LDEF[lid].topScorer * (0.85 + rnd() * 0.4)), rivalA = Math.round(LDEF[lid].topScorer * 0.6 * (0.85 + rnd() * 0.35));
   if (Ls.g > 0 && Ls.g >= rivalG) A(`מלך השערים של ${ln}`);
@@ -10317,7 +10537,7 @@ function w3Init() {
   try { r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { console.warn('webgl', e); W3.failed = true; return false; }
   const mobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
   r.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 2 : 2));
-  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.06;
+  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   r.domElement.className = 'w3c';
   const scene = new THREE.Scene();
@@ -10343,7 +10563,7 @@ function w3Env() {
 }
 function w3Lights() {
   const s = W3.scene; w3Env();
-  s.add(new THREE.HemisphereLight('#c7d8ff', '#24402a', 0.75));
+  s.add(new THREE.HemisphereLight('#d4e0ff', '#2c4a2c', 0.9));
   const sun = new THREE.DirectionalLight('#fff4e0', 2.3); sun.position.set(70, 60, -30); sun.castShadow = true;
   sun.shadow.mapSize.set(W3.mobile ? 1024 : 2048, W3.mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 10, far: 180 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
@@ -10357,13 +10577,15 @@ function w3Pitch() {
   // דשא: פסי כיסוח עם ברק שונה (כיוון הגבעולים), גרעין דק וכתמים גדולים עדינים, כמו בשידור
   const grass = w3Canvas(512, 1024, (g, w, h) => {
     const rnd = w3Rand(7);
-    for (let i = 0; i < 2; i++) { const gr = g.createLinearGradient(0, i * h / 2, 0, (i + 1) * h / 2); gr.addColorStop(0, i ? '#2c7038' : '#357f40'); gr.addColorStop(1, i ? '#2e743a' : '#378443'); g.fillStyle = gr; g.fillRect(0, i * h / 2, w, h / 2); }
-    for (let k = 0; k < 160; k++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 70; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, rnd() < 0.5 ? 'rgba(10,50,12,.10)' : 'rgba(180,230,120,.06)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); }
-    for (let k = 0; k < 42000; k++) { const x = rnd() * w, y = rnd() * h, a = rnd() * 0.12; g.fillStyle = rnd() < 0.55 ? `rgba(0,38,6,${a})` : `rgba(200,255,170,${a * 0.55})`; g.fillRect(x, y, 1, 2 + rnd() * 3); }
+    // שני פסי כיסוח בגוון טבעי, עם מעבר רך בקצוות כמו בדשא אמיתי
+    for (let i = 0; i < 2; i++) { const gr = g.createLinearGradient(0, i * h / 2, 0, (i + 1) * h / 2); const A = i ? ['#3b7f36', '#3d8238', '#3b7f36'] : ['#4b9443', '#4f9946', '#4b9443']; gr.addColorStop(0, A[0]); gr.addColorStop(0.5, A[1]); gr.addColorStop(1, A[2]); g.fillStyle = gr; g.fillRect(0, i * h / 2, w, h / 2); }
+    for (let k = 0; k < 90; k++) { const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 90; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, rnd() < 0.5 ? 'rgba(20,60,15,.06)' : 'rgba(190,220,120,.05)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    // גבעולים: קווים קצרים בכיוון הכיסוח, כהים ובהירים
+    for (let k = 0; k < 60000; k++) { const x = rnd() * w, y = rnd() * h, a = rnd() * 0.16, top = y < h / 2; g.fillStyle = rnd() < 0.5 ? `rgba(18,50,10,${a})` : `rgba(${top ? '210,245,160' : '170,215,120'},${a * 0.6})`; g.fillRect(x, y, 1, 3 + rnd() * 4); }
   });
-  grass.wrapS = grass.wrapT = THREE.RepeatWrapping; grass.repeat.set(7, 150 / 13); grass.anisotropy = 8;
+  grass.wrapS = grass.wrapT = THREE.RepeatWrapping; grass.repeat.set(7, 150 / 11); grass.anisotropy = 16;
   const rough = w3Canvas(8, 64, (g, w, h) => { g.fillStyle = '#d0d0d0'; g.fillRect(0, 0, w, h / 2); g.fillStyle = '#f4f4f4'; g.fillRect(0, h / 2, w, h / 2); });
-  rough.wrapS = rough.wrapT = THREE.RepeatWrapping; rough.repeat.set(7, 150 / 13);
+  rough.wrapS = rough.wrapT = THREE.RepeatWrapping; rough.repeat.set(7, 150 / 11);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 150), new THREE.MeshStandardMaterial({ map: grass, roughnessMap: rough, roughness: 1, metalness: 0, envMapIntensity: 0.35 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(34, 0, 52.5); ground.receiveShadow = true; s.add(ground);
   // הקווים: מסה אחת של רצועות שטוחות
@@ -10421,52 +10643,108 @@ function w3NetUpdate(dt) {
 
 // ---------- יציעים, קהל, שלטים, עמודי תאורה ----------
 // קהל: שורות של אנשים בצבעי שתי הקבוצות (נצבע מחדש בכל משחק), מעברים בין גושים
-function w3CrowdPaint(c, cols) {
-  const g = c.getContext('2d'), w = c.width, h = c.height, r = w3Rand(11), N = ['#d9d3c4', '#3a4256', '#8a8f9c', '#5a6378', '#e8e2d6', '#24304a'], SK = ['#e4b896', '#c18e66', '#8a5a3a', '#f0cfb0'];
-  g.fillStyle = '#121a2a'; g.fillRect(0, 0, w, h);
-  const rowH = 28;
-  for (let row = 0; row * rowH < h; row++) {
-    const y0 = row * rowH; g.fillStyle = '#1b2436'; g.fillRect(0, y0 + rowH - 7, w, 7);
-    for (let x = 3; x < w - 3; x += 15 + r() * 3) {
-      if (r() < 0.05) continue;
-      const sec = Math.floor(x / (w / 4)), team = sec === 3 ? cols[2] : sec === 1 ? cols[1] : cols[0], c1 = r() < 0.42 ? team : N[(r() * N.length) | 0], by = y0 + 5 + r() * 3;
-      g.fillStyle = c1; g.beginPath(); g.moveTo(x, by + 21); g.lineTo(x, by + 11); g.quadraticCurveTo(x + 6, by + 6, x + 12, by + 11); g.lineTo(x + 12, by + 21); g.fill();
-      g.fillStyle = SK[(r() * SK.length) | 0]; g.beginPath(); g.arc(x + 6, by + 5, 4, 0, Math.PI * 2); g.fill();
-      if (r() < 0.1) { g.fillStyle = c1; g.fillRect(x + (r() < 0.5 ? 0 : 10), by - 7, 3, 12); }
-    }
-  }
-  g.fillStyle = '#2a3347'; for (const ax of [0.25, 0.5, 0.75]) g.fillRect(w * ax - 8, 0, 16, h);
-  g.fillStyle = 'rgba(8,12,24,.5)'; g.fillRect(0, 0, w, h); // קהל בחושך: האור על הדשא
+// ---------- קהל תלת-ממדי: אלפי צופים כמופעים (instancing), יושבים על מדרגות בטון אמיתיות ----------
+function w3FanTex() {
+  // צללית אפורה של צופה (גוף) וראש נפרד, שנצבעים לפי המופע
+  const body = w3Canvas(64, 96, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#9a9a9a'); gr.addColorStop(0.35, '#ffffff'); gr.addColorStop(1, '#8a8a8a');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(6, h); g.lineTo(8, 34); g.quadraticCurveTo(10, 18, 32, 16); g.quadraticCurveTo(54, 18, 56, 34); g.lineTo(58, h); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(30, 22, 3, h - 22);
+  });
+  const head = w3Canvas(48, 48, (g, w, h) => {
+    const rg = g.createRadialGradient(20, 18, 2, 24, 24, 22); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, '#a8a8a8');
+    g.fillStyle = rg; g.beginPath(); g.ellipse(24, 26, 15, 19, 0, 0, Math.PI * 2); g.fill();
+  });
+  return { body, head };
+}
+function w3CrowdShader(m) {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uT = W3.crowdU.t; sh.uniforms.uJ = W3.crowdU.j;
+    sh.vertexShader = 'uniform float uT; uniform float uJ;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec4 ip = instanceMatrix[3]; float ph = fract(sin(dot(ip.xz, vec2(12.9898, 78.233))) * 43758.5453);
+      float hype = step(0.35, ph) * uJ;
+      transformed.y += sin(uT * (1.3 + ph) + ph * 40.0) * 0.025 + abs(sin(uT * (8.0 + ph * 3.0) + ph * 20.0)) * 0.42 * hype;
+      transformed.x += sin(uT * 0.8 + ph * 30.0) * 0.03;`);
+  };
+  return m;
 }
 function w3CrowdColors(kits) {
-  const k = [kits.my[0], kits.my[1], kits.op[0]].join(); if (W3.crowdKey === k) return; W3.crowdKey = k;
-  w3CrowdPaint(W3.crowdT.image, [kits.my[0], vzLum(kits.my[1]) > 0.85 || vzLum(kits.my[1]) < 0.12 ? kits.my[0] : kits.my[1], kits.op[0]]);
-  for (const m of W3.crowdMats) m.map.needsUpdate = true;
+  const k = [kits.my[0], kits.my[1], kits.op[0]].join(); if (W3.crowdKey === k || !W3.fans) return; W3.crowdKey = k;
+  const N = ['#d9d3c4', '#3a4256', '#8a8f9c', '#5a6378', '#e8e2d6', '#24304a', '#2a2a2a', '#7a2f2f'], c = new THREE.Color(), r = w3Rand(19);
+  const home = kits.my[0], home2 = vzLum(kits.my[1]) > 0.85 || vzLum(kits.my[1]) < 0.12 ? kits.my[0] : kits.my[1], away = kits.op[0];
+  for (const f of W3.fans) {
+    for (let i = 0; i < f.n; i++) {
+      // יציע אחד של האורחים בקצה; כל השאר ביתיים, חלקם בבגדים רגילים
+      const awaySec = f.awayEnd && f.u[i] > 0.72, q = r();
+      c.set(awaySec ? (q < 0.7 ? away : N[(r() * N.length) | 0]) : q < 0.5 ? home : q < 0.66 ? home2 : N[(r() * N.length) | 0]);
+      c.offsetHSL(0, 0, (r() - 0.5) * 0.08); f.body.setColorAt(i, c);
+    }
+    f.body.instanceColor.needsUpdate = true;
+  }
 }
 function w3Stands() {
-  W3.ribbons = [];
-  const s = W3.scene, cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; w3CrowdPaint(cv, ['#2f7d4e', '#f4b63c', '#e0412f']);
-  W3.crowdT = new THREE.CanvasTexture(cv); W3.crowdT.colorSpace = THREE.SRGBColorSpace; W3.crowdT.anisotropy = 4;
-  W3.crowdT.wrapS = W3.crowdT.wrapT = THREE.RepeatWrapping;
-  const crowdM = new THREE.MeshLambertMaterial({ map: W3.crowdT });
-  const concrete = new THREE.MeshLambertMaterial({ color: '#2a3247' }), roofM = new THREE.MeshLambertMaterial({ color: '#141a28' }), under = new THREE.MeshBasicMaterial({ color: '#3a4560' });
-  const tier = (cx, cy, len, rot, d0, d1, h0, h1) => {
-    // מדרגה משופעת: מלבן מוטה שמכוסה בקהל
-    const depth = d1 - d0, rise = h1 - h0, slope = Math.hypot(depth, rise);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(len, slope), crowdM.clone()); m.material.map = W3.crowdT.clone(); m.material.map.repeat.set(len / 30, slope / 14); m.material.map.needsUpdate = true;
-    const g = new THREE.Group(); g.position.set(cx, 0, cy); g.rotation.y = rot; s.add(g);
-    m.position.set(0, (h0 + h1) / 2, -(d0 + d1) / 2); m.rotation.x = -(Math.PI / 2 - Math.atan2(rise, depth)); g.add(m); W3.crowdMats.push(m.material);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(len, h0 + 0.01), concrete); face.position.set(0, h0 / 2, -d0 + 0.02); g.add(face);
-    return g;
+  W3.ribbons = []; W3.fans = []; W3.crowdU = { t: { value: 0 }, j: { value: 0 } };
+  const s = W3.scene, FT = w3FanTex(), SK = ['#e4b896', '#c18e66', '#8a5a3a', '#f0cfb0', '#d7a27c'].map(x => new THREE.Color(x));
+  const bodyM = w3CrowdShader(new THREE.MeshLambertMaterial({ map: FT.body, alphaTest: 0.5, side: THREE.DoubleSide }));
+  const headM = w3CrowdShader(new THREE.MeshLambertMaterial({ map: FT.head, alphaTest: 0.5, side: THREE.DoubleSide }));
+  const bodyG = new THREE.PlaneGeometry(0.5, 0.72).translate(0, 0.36, 0), headG = new THREE.PlaneGeometry(0.24, 0.28).translate(0, 0.84, 0.02);
+  const concrete = new THREE.MeshStandardMaterial({ color: '#4a5062', roughness: 0.92 }), seatM = new THREE.MeshStandardMaterial({ color: '#30384d', roughness: 0.7 });
+  const roofM = new THREE.MeshStandardMaterial({ color: '#7d8594', roughness: 0.6, metalness: 0.3, side: THREE.DoubleSide }), steelM = new THREE.MeshStandardMaterial({ color: '#8c94a3', roughness: 0.4, metalness: 0.7 });
+  const lampM = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.8, 4.2), fog: false });
+  const ROW = 0.82, SEAT = 0.56, low = W3.mobile;
+  // מדרגות: גאומטריה אחת לכל קומה, כל שורה = משטח + רום
+  const steps = (len, d0, d1, h0, h1) => {
+    const n = Math.max(2, Math.round((d1 - d0) / ROW)), P = [], I = [], rise = (h1 - h0) / n, run = (d1 - d0) / n;
+    const q = (a, b, c, d) => { const k = P.length / 3; P.push(...a, ...b, ...c, ...d); I.push(k, k + 2, k + 1, k, k + 3, k + 2); };
+    for (let i = 0; i < n; i++) {
+      const z0 = -(d0 + i * run), z1 = z0 - run, y0 = h0 + i * rise, y1 = y0 + rise, x = len / 2;
+      q([-x, y0, z0], [x, y0, z0], [x, y1, z0], [-x, y1, z0]); q([-x, y1, z0], [x, y1, z0], [x, y1, z1], [-x, y1, z1]);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+    return { g, n, rise, run };
   };
-  // ארבעה יציעים. היציע נבנה לכיוון z שלילי, ו-rot מסובב אותו כך שיתרחק מהמגרש
-  const sides = [[34, -7, 96, 0], [34, 112, 96, Math.PI], [-7, 52.5, 128, Math.PI / 2], [75, 52.5, 128, -Math.PI / 2]];
-  for (const [cx, cy, len, rot] of sides) {
-    const g1 = tier(cx, cy, len, rot, 0, 15, 1.2, 9.5); tier(cx, cy, len, rot, 18, 34, 12.5, 25);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(len + 8, 0.8, 22), roofM); roof.position.set(0, 31, -25); g1.add(roof);
-    const ul = new THREE.Mesh(new THREE.BoxGeometry(len + 6, 0.12, 0.5), under); ul.position.set(0, 30.5, -14.5); g1.add(ul);
+  const tier = (grp, len, d0, d1, h0, h1, awayEnd, density) => {
+    const st = steps(len, d0, d1, h0, h1), mesh = new THREE.Mesh(st.g, concrete); mesh.receiveShadow = false; grp.add(mesh);
+    const front = new THREE.Mesh(new THREE.BoxGeometry(len, 1.1, 0.18), concrete); front.position.set(0, h0 + 0.55, -d0 + 0.05); grp.add(front);
+    const per = Math.floor(len / SEAT), total = per * st.n, rr = w3Rand(Math.round(len * 7 + d0 * 31));
+    const body = new THREE.InstancedMesh(bodyG, bodyM, total), head = new THREE.InstancedMesh(headG, headM, total), seats = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.46, 0.42), seatM, total);
+    const m = new THREE.Matrix4(), qn = new THREE.Quaternion(), sc = new THREE.Vector3(), v = new THREE.Vector3(), u = [];
+    let k = 0, ks = 0;
+    for (let row = 0; row < st.n; row++) for (let i = 0; i < per; i++) {
+      const x = -len / 2 + (i + 0.5) * SEAT, y = h0 + (row + 1) * st.rise, z = -(d0 + (row + 0.62) * st.run);
+      m.makeTranslation(x, y + 0.2, z - 0.05); seats.setMatrixAt(ks++, m);
+      if (rr() > density) continue;
+      const hgt = 0.92 + rr() * 0.18, stand = rr() < 0.12 ? 0.45 : 0.18;
+      qn.setFromAxisAngle(V3_(0, 1, 0).set(0, 1, 0), (rr() - 0.5) * 0.5); sc.set(0.9 + rr() * 0.25, hgt, 1); v.set(x + (rr() - 0.5) * 0.08, y + stand, z);
+      m.compose(v, qn, sc); body.setMatrixAt(k, m); head.setMatrixAt(k, m);
+      head.setColorAt(k, SK[(rr() * SK.length) | 0]); body.setColorAt(k, SK[0]); u.push((x + len / 2) / len); k++;
+    }
+    body.count = head.count = k; seats.count = ks;
+    for (const o of [body, head, seats]) { o.frustumCulled = true; o.computeBoundingSphere && o.computeBoundingSphere(); grp.add(o); }
+    W3.fans.push({ body, n: k, u, awayEnd });
+  };
+  // ארבעה יציעים סגורים עם פינות, גגות עם מסבך פלדה ופס תאורה לכל אורכם
+  const sides = [[34, -7, 98, 0, true], [34, 112, 98, Math.PI, false], [-7, 52.5, 130, Math.PI / 2, false], [75, 52.5, 130, -Math.PI / 2, false]];
+  for (const [cx, cy, len, rot, awayEnd] of sides) {
+    const g1 = new THREE.Group(); g1.position.set(cx, 0, cy); g1.rotation.y = rot; s.add(g1);
+    tier(g1, len, 0, 15, 1.2, 9.5, awayEnd, low ? 0.78 : 0.9); tier(g1, len, 18, 34, 12.5, 25, awayEnd, low ? 0.7 : 0.86);
+    // מרפסת VIP בין הקומות
+    const vip = new THREE.Mesh(new THREE.BoxGeometry(len, 2.6, 3), new THREE.MeshStandardMaterial({ color: '#1a2233', roughness: 0.2, metalness: 0.6, emissive: '#3b4a66', emissiveIntensity: 0.35 })); vip.position.set(0, 10.9, -16.6); g1.add(vip);
+    // קיר אחורי
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(len + 6, 34), concrete); back.position.set(0, 17, -34.6); g1.add(back);
+    // גג: משטח מתכתי מוטה + קורות
+    const roof = new THREE.Mesh(new THREE.PlaneGeometry(len + 8, 30), roofM); roof.rotation.x = Math.PI / 2 - 0.12; roof.position.set(0, 31, -20); g1.add(roof);
+    for (let x = -len / 2; x <= len / 2 + 0.1; x += 12) { const beam = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.4, 31), steelM); beam.position.set(x, 30.2, -20); beam.rotation.x = -0.12; g1.add(beam); }
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(len + 8, 1.6, 0.8), steelM); edge.position.set(0, 32.6, -5.2); g1.add(edge);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(len + 4, 0.35, 0.3), lampM); strip.position.set(0, 31.7, -5.0); g1.add(strip);
     W3.ribbons.push([g1, len]);
   }
+  // פינות: גושי יציע אלכסוניים שסוגרים את הקערה
+  for (const [x, y, rot] of [[-7, -7, Math.PI / 4], [75, -7, -Math.PI / 4], [-7, 112, Math.PI * 3 / 4], [75, 112, -Math.PI * 3 / 4]]) {
+    const g1 = new THREE.Group(); g1.position.set(x, 0, y); g1.rotation.y = rot; s.add(g1); tier(g1, 22, 2, 15, 2, 9.5, false, low ? 0.7 : 0.85);
+    const roofC = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), roofM); roofC.rotation.x = Math.PI / 2 - 0.12; roofC.position.set(0, 31, -18); g1.add(roofC);
+  }
+  w3CrowdColors({ my: ['#2f7d4e', '#f4b63c'], op: ['#e0412f'] }); W3.crowdKey = null;
   // שלטי פרסום מוארים סביב המגרש
   const boardT = w3Canvas(1024, 64, (g, w, h) => {
     const items = [['MATCHDAY', '#f4b63c', '#1c2333'], ['כדורגל ישראלי', '#ffffff', '#2f7d4e'], ['MATCHDAY', '#1c2333', '#f4b63c'], ['ליגת העל', '#ffffff', '#e0412f'], ['קריירה', '#ffffff', '#2f5fb3']];
@@ -10478,7 +10756,7 @@ function w3Stands() {
     const b = new THREE.Mesh(new THREE.BoxGeometry(len, 0.9, 0.12), [bm(len), bm(len), concrete, concrete, bm(len), bm(len)]); b.position.set(x, 0.45, y); b.rotation.y = rot; b.castShadow = false; b.receiveShadow = true; s.add(b);
   }
   // סרט לד בין שתי הקומות
-  for (const [g1, len] of W3.ribbons) { const t = boardT.clone(); t.repeat.set(len / 26, 1); t.needsUpdate = true; const band = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.6), new THREE.MeshBasicMaterial({ map: t, color: '#c8c8c8' })); band.position.set(0, 11.2, -16.2); g1.add(band); }
+  for (const [g1, len] of W3.ribbons) { const t = boardT.clone(); t.repeat.set(len / 26, 1); t.needsUpdate = true; const band = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.2), new THREE.MeshBasicMaterial({ map: t, color: '#e0e0e0' })); band.position.set(0, 10.9, -15.05); g1.add(band); }
     // עמודי תאורה עם זוהר
   const glowT = w3Canvas(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,250,230,1)'); r.addColorStop(0.25, 'rgba(255,240,200,.55)'); r.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
   const poleM = new THREE.MeshLambertMaterial({ color: '#5d6678' });
@@ -10568,10 +10846,21 @@ function w3Geo() {
 }
 function w3Mat(color, rough) { const k = color + (rough || ''); return W3.mat[k] || (W3.mat[k] = new THREE.MeshStandardMaterial({ color, roughness: rough || 0.72 })); }
 function w3NumTex(n, fg) { const k = 'n' + n + fg; if (W3.mat[k]) return W3.mat[k]; const t = w3Canvas(64, 64, (g) => { g.fillStyle = fg; g.font = '900 46px Heebo, "Secular One", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(n), 32, 35); }); return (W3.mat[k] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); }
+// חולצה עם בד: פאנלים בצדדים בצבע המשני, קפלים עדינים וגרעין אריג
+function w3ShirtMat(c1, c2) {
+  const k = 'sh' + c1 + c2; if (W3.mat[k]) return W3.mat[k];
+  const t = w3Canvas(128, 128, (g, w, h) => {
+    g.fillStyle = c1; g.fillRect(0, 0, w, h);
+    g.fillStyle = c2; for (const u of [0.25, 0.75]) g.fillRect(w * u - 4, 0, 8, h);
+    const r = w3Rand(5); for (let i = 0; i < 9; i++) { const x = r() * w, gr = g.createLinearGradient(x - 6, 0, x + 6, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, 'rgba(0,0,0,.09)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - 6, 0, 12, h); }
+    for (let y = 0; y < h; y += 2) { g.fillStyle = y % 4 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.035)'; g.fillRect(0, y, w, 1); }
+  });
+  return (W3.mat[k] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.66 }));
+}
 function w3Player(e, kit, i) {
   const G = w3Geo(), root = new THREE.Group(), r = w3Rand(e.t.charCodeAt(0) * 97 + i * 13 + 5);
   const skin = w3Mat(W3_SKIN[(r() * 4) | 0], 0.55), hairM = w3Mat(W3_HAIR[(r() * 5) | 0], 0.85);
-  const shirt = w3Mat(kit[0], 0.62), trim = w3Mat(kit[1] && kit[1] !== kit[0] ? kit[1] : kit[3] || '#ffffff', 0.6), shorts = w3Mat(kit[1], 0.66), socks = w3Mat(kit[2] || kit[0], 0.7);
+  const shirt = w3ShirtMat(kit[0], kit[1] && kit[1] !== kit[0] ? kit[1] : kit[3] || '#ffffff'), trim = w3Mat(kit[1] && kit[1] !== kit[0] ? kit[1] : kit[3] || '#ffffff', 0.6), shorts = w3Mat(kit[1], 0.66), socks = w3Mat(kit[2] || kit[0], 0.7);
   const bootM = w3Mat(r() < 0.5 ? '#141414' : ['#f4f4f4', '#ff4a2e', '#2f6bff', '#f4c43c', '#3fe08a'][(r() * 5) | 0], 0.35), soleM = w3Mat('#e9e9e9', 0.5);
   const sh = !e.extra;
   const mk = (geo, mat, parent, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.castShadow = sh; (parent || root).add(m); return m; };
@@ -10613,7 +10902,7 @@ function w3Player(e, kit, i) {
 // תנוחות: idle, run, kick, dive, slide, header, celebrate, fall, catch, jockey
 function w3Pose(e, dt) {
   const J = e.j; if (!J) return;
-  e.pt += dt; e.ph += dt * (e.pose === 'run' ? 1.6 + (e.spd || 6) * 0.32 : 1.2) * Math.PI * 2 / 2;
+  e.pt += dt; if (e.pose === 'jumpspin' && e.pt % 1.1 < 0.66) e.rot = (e.rot || 0) + dt * 9.5; e.ph += dt * (e.pose === 'run' || e.pose === 'airplane' ? 1.6 + (e.spd || 6) * 0.32 : 1.2) * Math.PI * 2 / 2;
   const s = Math.sin(e.ph), c = Math.cos(e.ph);
   let hipY = 0.92, lean = 0.06, roll = 0, tL = 0, tR = 0, kL = 0.08, kR = 0.08, sL = 0.12, sR = 0.12, eL = -0.25, eR = -0.25, sxL = 0, sxR = 0, headX = 0, fL = 0, fR = 0;
   const P = e.pose, k = e.pt;
@@ -10629,13 +10918,19 @@ function w3Pose(e, dt) {
   else if (P === 'slide') { const u = Math.min(1, k / 0.3); hipY = lerp(0.9, 0.32, u); lean = lerp(0.1, -0.55, u); tR = lerp(0, 1.3, u); kR = 0.05; tL = lerp(0, 0.6, u); kL = lerp(0.1, 1.6, u); sL = sR = -0.6; sxL = sxR = 0.8; }
   else if (P === 'header') { const u = Math.min(1, k / 0.55); hipY = 0.92 + Math.sin(u * Math.PI) * 0.55; lean = u < 0.5 ? -0.25 : 0.35; headX = u < 0.5 ? -0.3 : 0.45; kL = kR = 0.6 * Math.sin(u * Math.PI); sL = sR = -0.7; sxL = sxR = 0.6; }
   else if (P === 'celebrate') { const j = Math.abs(Math.sin(k * 5)); hipY = 0.92 + j * 0.25; sL = sR = -2.9 + Math.sin(k * 10) * 0.2; sxL = sxR = 0.35; eL = eR = -0.1; kL = kR = 0.3 + j * 0.4; tL = tR = -0.2; lean = -0.1; }
+  else if (P === 'kneeslide') { const u = Math.min(1, k / 0.35); hipY = lerp(0.9, 0.42, u); kL = kR = lerp(0.2, 2.2, u); tL = tR = lerp(-0.1, 0.35, u); lean = lerp(0.1, -0.55, u); headX = -0.35; sL = sR = -1.4; sxL = sxR = 1.25; eL = eR = -0.2; fL = fR = -0.6; }
+  else if (P === 'airplane') { const a = 0.6; tL = s * a; tR = -s * a; kL = 0.35 + Math.max(0, -c) * 1.0; kR = 0.35 + Math.max(0, c) * 1.0; sL = sR = 0; sxL = sxR = 1.5; eL = eR = 0; hipY = 0.9 + Math.abs(c) * 0.05; lean = 0.12; roll = Math.sin(k * 3) * 0.25; }
+  else if (P === 'fistpump') { const j = Math.abs(Math.sin(k * 7)); hipY = 0.9 + j * 0.08; sR = -2.9; eR = -0.1 - j * 0.9; sxR = 0.25; sL = -0.4; eL = -1.2; sxL = 0.4; kL = kR = 0.25; lean = -0.15; headX = -0.25; }
+  else if (P === 'heart') { hipY = 0.9; sL = sR = -2.2; eL = eR = -1.9; sxL = sxR = 0.55; kL = kR = 0.15; headX = -0.1; }
+  else if (P === 'salute') { hipY = 0.92; sR = -2.3; eR = -2.3; sxR = 0.9; sL = 0.05; sxL = 0.08; kL = kR = 0.05; lean = -0.05; headX = -0.1; }
+  else if (P === 'jumpspin') { const u = (k % 1.1) / 1.1, j = Math.sin(Math.min(1, u / 0.6) * Math.PI); hipY = 0.92 + Math.max(0, j) * 0.5; sL = sR = u < 0.6 ? -0.6 : -0.2; sxL = sxR = u < 0.6 ? 1.2 : 0.6; eL = eR = -0.2; kL = kR = 0.2 + Math.max(0, j) * 0.6; lean = -0.12; }
   else if (P === 'catch') { sL = sR = -1.4; eL = eR = -0.5; sxL = sxR = -0.15; hipY = 0.86; kL = kR = 0.35; tL = tR = -0.2; lean = 0.25; }
   else if (P === 'fall') { const u = Math.min(1, k / 0.6); lean = lerp(0.1, 1.45, u); hipY = lerp(0.9, 0.25, u); sL = sR = -1.6 * u; kL = kR = 0.4; }
   else if (P === 'sad') { lean = 0.35; headX = 0.45; hipY = 0.88; sL = sR = 0.05; sxL = sxR = 0.05; kL = kR = 0.15; }
   // מעבר רך בין תנוחות: כל מפרק מתקרב לערך היעד (בלי קפיצות), חוץ מריצה מחזורית
   const tgt = [hipY, lean, headX, tL, tR, kL, kR, fL, fR, sL, sR, sxL, sxR, eL, eR, roll];
   if (!e.sm || e.sm.length !== tgt.length) e.sm = tgt.slice();
-  const fast = P === 'run' || P === 'kick' || P === 'header' ? 30 : 12, a = 1 - Math.exp(-dt * fast * (W3.ts < 1 ? 1 / Math.max(0.25, W3.ts) : 1));
+  const fast = P === 'run' || P === 'airplane' || P === 'kick' || P === 'header' ? 30 : 12, a = 1 - Math.exp(-dt * fast * (W3.ts < 1 ? 1 / Math.max(0.25, W3.ts) : 1));
   for (let q = 0; q < tgt.length; q++) e.sm[q] += (tgt[q] - e.sm[q]) * a;
   const [hY, ln, hX, a1, a2, k1, k2, f1, f2, s1, s2, x1, x2, e1, e2, rl] = e.sm;
   J.hips.position.y = hY; J.spine.rotation.set(ln, 0, 0); J.head.rotation.x = hX;
@@ -10712,6 +11007,15 @@ function w3Run(e, path, spd) { // ריצה לאורך מסלול נקודות {x
   e.pose = 'run'; e.spd = spd; const dur = L / spd;
   return w3Tween(dur, k => { let d = k * L, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const a = pts[i], b = pts[i + 1], u = seg[i] ? Math.min(1, d / seg[i]) : 1; const nx = lerp(a.x, b.x, u), ny = lerp(a.y, b.y, u); if (Math.hypot(nx - e.x, ny - e.y) > 0.001) w3Face(e, nx, ny); e.x = nx; e.y = ny; if (k >= 1) { e.pose = 'idle'; e.spd = 0; } });
 }
+// חגיגת שער: כל פעם אחרת. ריצה לפינה וגלישה על הברכיים, מטוס, אגרוף באוויר, לב, הצדעה, קפיצה עם סיבוב
+const CELEBS = ['kneeslide', 'airplane', 'fistpump', 'heart', 'salute', 'jumpspin'];
+function w3Celebrate(Y, kind) {
+  kind = kind || CELEBS[Math.floor(Math.random() * CELEBS.length)];
+  const cx = Y.x < 34 ? 1 : 67, cy = Y.y < 52 ? 1 : 104, d = Math.hypot(cx - Y.x, cy - Y.y), tx = lerp(Y.x, cx, Math.min(1, 9 / Math.max(d, 1))), ty = lerp(Y.y, cy, Math.min(1, 9 / Math.max(d, 1)));
+  if (kind === 'kneeslide') return w3Run(Y, [{ x: tx, y: ty }], 7.5).then(() => { const x0 = Y.x, y0 = Y.y, ux = (tx - x0) || 0.01, uy = (ty - y0) || 0.01; w3PoseFor(Y, 'kneeslide'); const fx = Math.sign(cx - Y.x), fy = Math.sign(cy - Y.y); return w3Tween(0.7, k => { const e = 1 - (1 - k) * (1 - k); Y.x = x0 + fx * 2.2 * e; Y.y = y0 + fy * 2.2 * e; }); });
+  if (kind === 'airplane') { const x0 = Y.x, y0 = Y.y; Y.pose = 'airplane'; Y.pt = 0; Y.spd = 6; return w3Tween(1.6, k => { const a = k * Math.PI * 1.2, nx = x0 + Math.sin(a) * 6 * Math.sign(34 - x0 || 1), ny = y0 + (1 - Math.cos(a)) * 3 * (y0 < 52 ? 1 : -1); w3Face(Y, nx, ny); Y.x = nx; Y.y = ny; }); }
+  w3Face(Y, Y.x, Y.y < 52 ? Y.y + 10 : Y.y - 10); w3PoseFor(Y, kind); return Promise.resolve();
+}
 function w3PoseFor(e, pose, dur) { e.pose = pose; e.pt = 0; return dur ? w3Wait(dur) : Promise.resolve(); }
 // הכדור לאורך מסלול: נקודות {x,y,h} ומשך
 function w3BallPath(pts, dur, opt) {
@@ -10729,7 +11033,7 @@ function w3PxPerM(x, y, h) { const a = w3Proj(x, y, h), b = w3Proj(x, y, (h || 0
 // ---------- הרכבה במסגרת ולולאת ציור ----------
 function w3Mount(el) {
   if (!w3Init()) return false;
-  W3.el = el; el.insertBefore(W3.r.domElement, el.firstChild);
+  W3.el = el; el.insertBefore(W3.r.domElement, el.firstChild); if (!el.querySelector('.w3vig')) { const v = document.createElement('div'); v.className = 'w3vig'; v.setAttribute('aria-hidden', 'true'); W3.r.domElement.after(v); }
   const fit = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; W3.size = { w, h }; W3.r.setSize(w, h, false); W3.cam.aspect = w / h; W3.cam.fov = w / h < 0.95 ? 52 : 44; W3.cam.updateProjectionMatrix(); };
   fit(); if (W3.ro) W3.ro.disconnect(); if (window.ResizeObserver) { W3.ro = new ResizeObserver(fit); W3.ro.observe(el); }
   if (!W3.live) { W3.live = true; W3.last = performance.now(); requestAnimationFrame(w3Loop); }
@@ -10755,7 +11059,7 @@ function w3Loop(now) {
   // הצל עוקב אחרי האקשן
   W3.sun.target.position.copy(W3.camLook); W3.sun.position.set(W3.camLook.x + 36, 60, W3.camLook.z - 24);
   // קהל קופץ אחרי גול
-  if (W3.crowdJump > 0) { W3.crowdJump -= rdt; const off = W3.crowdJump > 0 ? Math.abs(Math.sin(W3.t * 18)) * 0.012 : 0; for (const m of W3.crowdMats) m.map.offset.y = off; }
+  if (W3.crowdU) { W3.crowdU.t.value = W3.rt || 0; if (W3.crowdJump > 0) W3.crowdJump -= rdt; W3.crowdU.j.value += ((W3.crowdJump > 0 ? 1 : 0) - W3.crowdU.j.value) * Math.min(1, rdt * 4); }
   W3.r.render(W3.scene, W3.cam);
   if (W3.onFrame) W3.onFrame(rdt);
   requestAnimationFrame(w3Loop);
@@ -10848,9 +11152,11 @@ function vzKits(m) {
   const h = colorsOf(m.hn), a = colorsOf(m.an);
   const edge = (f, alt) => alt && vzCD(f, alt) > 120 ? alt : vzLum(f) > 0.55 ? '#141414' : '#ffffff';
   const H = [h[0], edge(h[0], h[1])];
-  const cands = [a[0], a[1], '#f4f4f4', '#151515', '#e2382f', '#f2c230'];
-  const f = cands.find(c => vzCD(c, H[0]) >= 170 && vzCD(c, H[1]) >= 70) || cands.find(c => vzCD(c, H[0]) >= 150) || '#f4f4f4';
-  const A = [f, edge(f, f === a[0] ? a[1] : f === a[1] ? a[0] : null)];
+  const base = String(m.an).replace(/ U\d+$/, ''), away = a[2] || AWAY_KIT[base] || a[1];
+  // הקבוצה האורחת לובשת את חולצת הבית שלה אם אין התנגשות; אחרת את חולצת החוץ שלה; ורק אם גם היא מתנגשת, לבן או שחור
+  const cands = [a[0], away, '#F4F4F4', '#151515'];
+  const f = cands.find(c => vzCD(c, H[0]) >= 120) || cands.find(c => vzCD(c, H[0]) >= 90) || '#F4F4F4';
+  const A = [f, edge(f, f === a[0] ? a[1] : f === away ? (vzCD(away, a[0]) > 100 ? a[0] : a[1]) : a[0])];
   const gk = ['#f2d23a', '#ff8a3d', '#b98cff', '#ff6fb5', '#1fb5c9'], g0 = gk.find(c => vzCD(c, H[0]) > 140 && vzCD(c, A[0]) > 140) || '#f2d23a'; // בלי ירוק: השוער לא נעלם על הדשא
   const g1 = gk.find(c => c !== g0 && vzCD(c, H[0]) > 140 && vzCD(c, A[0]) > 140) || '#b98cff';
   return [H, A, g0, g1];
@@ -12129,8 +12435,8 @@ async function fpAnimate(P, R, evs) {
       W3.ts = 0.35; await w3BallPath(tr.slice(40), T * 0.17, { lin: true }); W3.ts = 1; if (!fpAlive(tok)) return;
       w3NetHit(R.ax, R.ah); UI.scShow = null; renderMatch(); fpBanner(goalEv && goalEv.k === 'me' ? 'גול שלך!' : 'גול!', 'goal'); FP.el.classList.add('boom'); W3.crowdJump = 2.5;
       await w3BallPath([{ x: B.x, y: B.y, h: B.h }, { x: B.x, y: -1.75, h: Math.max(0.2, B.h * 0.6) }], 0.25);
-      w3PoseFor(Y, 'celebrate'); fpEnts(/[T]/).filter(t => !t.extra && fpDist(t, Y) < 30).forEach(t => w3Run(t, [{ x: lerp(t.x, Y.x, 0.8), y: lerp(t.y, Y.y, 0.8) }], 5).then(() => w3PoseFor(t, 'celebrate')));
-      if (K) w3PoseFor(K, 'sad'); await w3Wait(1.7);
+      const cel = w3Celebrate(Y); fpEnts(/[T]/).filter(t => !t.extra && fpDist(t, Y) < 30).forEach(t => w3Run(t, [{ x: lerp(t.x, Y.x, 0.85), y: lerp(t.y, Y.y, 0.85) }], 6).then(() => w3PoseFor(t, 'celebrate')));
+      if (K) w3PoseFor(K, 'sad'); W3.camGoal && w3CamTo(V3_(Y.x + (34 - Y.x) * 0.2 + 4, Y.y + (Y.y < 52 ? 9 : -9), 3.2), V3_(Y.x, Y.y, 1), 2.2); await Promise.race([cel.then(() => w3Wait(0.8)), w3Wait(2.6)]);
     } else if (R.how === 'catch' || R.how === 'parry') {
       const ci = Math.max(4, tr.findIndex(q => K && q.y <= K.y + 0.3)), upTo = ci > 0 ? ci : 45;
       await w3BallPath(tr.slice(0, upTo + 1), T * tr[upTo].u, { lin: true });
@@ -12427,7 +12733,33 @@ function step() { if (janCheck()) return; const st = advance(); if (st === 'end'
 function freeSlot() { for (const n of [1, 2, 3]) if (!slotInfo(n)) return n; return null; }
 
 // ---------- ניתוב ----------
+// ---------- באנר זכייה ----------
+function trophyArt(k) {
+  const gold = `<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#F2BE45"/><stop offset=".7" stop-color="#C9892A"/><stop offset="1" stop-color="#FFE08A"/></linearGradient><linearGradient id="ts" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#B9C3CF"/><stop offset="1" stop-color="#EEF2F6"/></linearGradient><radialGradient id="tl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  const base = `<path d="M70 196h60l6 18H64z" fill="#3a2a12"/><rect x="58" y="212" width="84" height="14" rx="3" fill="#24190a"/>`;
+  const A = {
+    cup: `${gold}${base}<path d="M60 40h80c0 46-14 74-40 80-26-6-40-34-40-80z" fill="url(#tg)"/><path d="M60 50c-26 0-30 34-4 44M140 50c26 0 30 34 4 44" fill="none" stroke="url(#tg)" stroke-width="9"/><rect x="92" y="118" width="16" height="44" fill="url(#tg)"/><path d="M74 162h52l6 34H68z" fill="url(#tg)"/><ellipse cx="86" cy="62" rx="10" ry="22" fill="url(#tl)"/>`,
+    bigcup: `${gold}${base}<path d="M64 30h72c0 54-12 84-36 92-24-8-36-38-36-92z" fill="url(#ts)"/><path d="M64 36C24 30 22 96 70 100M136 36c40-6 42 60-6 64" fill="none" stroke="url(#ts)" stroke-width="10"/><rect x="92" y="120" width="16" height="40" fill="url(#ts)"/><path d="M72 160h56l8 36H64z" fill="url(#ts)"/><ellipse cx="88" cy="58" rx="10" ry="26" fill="url(#tl)"/>`,
+    world: `${gold}${base}<path d="M86 196c-6-30 4-48 0-70-14-14-26-40-12-66 10-20 42-26 54-6 16 24 4 52-12 70-4 22 6 40 0 72z" fill="url(#tg)"/><circle cx="100" cy="56" r="28" fill="url(#tg)" stroke="#C9892A" stroke-width="3"/><path d="M76 50c14 6 34 6 48 0M80 66c12 4 28 4 40 0" fill="none" stroke="#C9892A" stroke-width="3"/><ellipse cx="90" cy="48" rx="8" ry="14" fill="url(#tl)"/>`,
+    plate: `${gold}<circle cx="100" cy="112" r="84" fill="url(#ts)"/><circle cx="100" cy="112" r="66" fill="none" stroke="#9AA6B4" stroke-width="3"/><circle cx="100" cy="112" r="40" fill="url(#tg)"/><path d="M100 86l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="#fff" fill-opacity=".9"/><ellipse cx="74" cy="76" rx="22" ry="12" fill="url(#tl)"/>`,
+    boot: `${gold}${base}<path d="M58 70h34l6 60c18 6 48 12 54 32 2 8-4 14-12 14H66c-8 0-12-6-12-14z" fill="url(#tg)"/><path d="M60 178h92" stroke="#8a5d1a" stroke-width="6"/><circle cx="74" cy="186" r="4" fill="#8a5d1a"/><circle cx="96" cy="186" r="4" fill="#8a5d1a"/><circle cx="118" cy="186" r="4" fill="#8a5d1a"/><circle cx="140" cy="186" r="4" fill="#8a5d1a"/><ellipse cx="72" cy="96" rx="8" ry="20" fill="url(#tl)"/>`,
+    ball: `${gold}${base}<circle cx="100" cy="100" r="64" fill="url(#tg)"/><path d="M100 76l22 16-8 26H86l-8-26z" fill="#8a5d1a" fill-opacity=".7"/><path d="M100 36v40M122 92l40-12M114 118l24 30M86 118l-24 30M78 92l-40-12" stroke="#8a5d1a" stroke-opacity=".7" stroke-width="4"/><ellipse cx="80" cy="72" rx="16" ry="24" fill="url(#tl)"/><rect x="86" y="164" width="28" height="32" fill="url(#tg)"/>`,
+    glove: `${gold}${base}<path d="M64 190V96c0-10 14-10 14 0v-34c0-10 14-10 14 0v-8c0-10 14-10 14 0v8c0-10 14-10 14 0v36c4-14 22-12 20 4l-8 50c-2 14-10 24-20 30v8z" fill="url(#tg)"/><ellipse cx="82" cy="90" rx="8" ry="22" fill="url(#tl)"/>`,
+    medal: `${gold}<path d="M70 10h24l18 60H88zM130 10h-24L88 70h24z" fill="#2B4BFF"/><path d="M76 10h8l16 60h-8zM116 10h8l-16 60h-8z" fill="#fff" fill-opacity=".8"/><circle cx="100" cy="128" r="62" fill="url(#tg)" stroke="#C9892A" stroke-width="5"/><circle cx="100" cy="128" r="44" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M100 100l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#fff" fill-opacity=".92"/><ellipse cx="78" cy="102" rx="12" ry="22" fill="url(#tl)"/>`
+  };
+  return `<svg viewBox="0 0 200 232" width="200" height="232" aria-hidden="true">${A[k] || A.cup}</svg>`;
+}
+function trophyPop() {
+  const old = document.getElementById('troov');
+  if (!G || UI.live || !G.troQ || !G.troQ.length || G.phase === 'prologue' || G.phase === 'pick') { if (old) old.remove(); return; }
+  const t = G.troQ[0]; if (old && old.dataset.key === t.t + t.y) return; if (old) old.remove();
+  const conf = Array.from({ length: 34 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * 0.18}s;--c:${['#FFE08A', '#ffffff', '#F2BE45', '#7FB8FF', '#5BD68E'][i % 5]};--r:${(i * 53) % 360}deg"></i>`).join('');
+  const el = document.createElement('div'); el.id = 'troov'; el.dataset.key = t.t + t.y; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'זכייה: ' + t.t);
+  el.innerHTML = `<div class="tro-conf" aria-hidden="true">${conf}</div><div class="tro-card"><div class="tro-rays" aria-hidden="true"></div><div class="tro-art">${trophyArt(t.k)}</div><div class="tro-k">${t.k === 'medal' || t.k === 'boot' || t.k === 'ball' || t.k === 'glove' ? 'תואר אישי' : 'זכייה!'}</div><h2>${esc(t.t)}</h2><p>${esc(t.sub)}</p><button class="btn" data-a="troOk">${G.troQ.length > 1 ? 'לזכייה הבאה' : 'איזה כיף!'}</button></div>`;
+  document.body.appendChild(el); if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
+}
 function render() {
+  setTimeout(trophyPop, 0);
   document.body.setAttribute('style', clubTheme());
   if (!G) { $app.innerHTML = createScreen(); $sheet.innerHTML = ''; return; }
   if (G.phase === 'prologue') { $app.innerHTML = prologueScreen(); $sheet.innerHTML = ''; return; }
@@ -12564,11 +12896,12 @@ function actsCard() {
   <div class="tiles">${ACTS.map(a => { const done = used[a.c] === a.id, off = !canAct(a.id); return `<button class="tile c-${a.c} ${done ? 'done' : ''}" data-a="act" data-v="${a.id}" title="${esc(a.d)}" ${off ? 'disabled' : ''}><span class="ti">${ic(a.ic)}${done ? `<em>${ic('check')}</em>` : ''}</span><b>${a.n}</b></button>`; }).join('')}</div></section>`;
 }
 function resultCard(r) {
-  const me = r.side, gf = r.sc[me], ga = r.sc[1 - me], w = gf > ga ? 'W' : gf < ga ? 'L' : 'D';
+  const me = r.side, gf = r.sc[me], ga = r.sc[1 - me], w = r.so ? (r.soW === me ? 'W' : 'L') : gf > ga ? 'W' : gf < ga ? 'L' : 'D';
   const stars = r.played ? Math.max(1, Math.min(5, Math.round((r.rt - 4.5) / 0.9))) : 0, rep = (n, i) => Array.from({ length: n }, () => ic(i)).join('');
   return `<section class="resban r-${w}"><button class="iconbtn sm" data-a="hideRes" aria-label="סגור">${ic('back')}</button>
-  <div class="rb-t">${{ W: 'ניצחון!', D: 'תיקו', L: 'הפסד' }[w]}</div>
+  <div class="rb-t">${r.so ? (w === 'W' ? 'ניצחון בפנדלים!' : 'הפסד בפנדלים') : { W: 'ניצחון!', D: 'תיקו', L: 'הפסד' }[w]}</div>
   <div class="rb-s"><span>${esc(r.hn)}</span><b>${r.sc[0]} : ${r.sc[1]}</b><span>${esc(r.an)}</span></div>
+  ${r.so ? `<div class="xs muted">אחרי הארכה. פנדלים ${r.so[0]} : ${r.so[1]}</div>` : r.et ? '<div class="xs muted">אחרי הארכה</div>' : ''}
   ${r.played ? `<div class="rb-stars" aria-label="ציון ${r.rt.toFixed(1)}">${Array.from({ length: 5 }, (_, i) => `<i class="${i < stars ? 'on' : ''}" style="--d:${300 + i * 90}ms">${ic('star')}</i>`).join('')}<b>${r.rt.toFixed(1)}</b></div>
   <div class="rb-k">${r.gk ? `<span>${ic('shield')} ${r.sv} הצלות</span><span>${r.cs ? `${ic('check')} שער נקי` : `${r.ga} ספיגות`}</span>` : `${r.g ? `<span class="g">${rep(Math.min(r.g, 5), 'ball')} ${r.g} שערים</span>` : ''}${r.a ? `<span>${rep(Math.min(r.a, 5), 'pass')} ${r.a} בישולים</span>` : ''}${!r.g && !r.a ? '<span>בלי שערים ובישולים</span>' : ''}`}</div>
   <div class="rb-b">${r.motm ? `<span class="tag acc">${ic('trophy')} שחקן המשחק</span>` : ''}${r.red ? `<span class="tag bad">${ic('card')} אדום</span>` : r.yel ? `<span class="tag acc">${ic('card')} צהוב</span>` : ''}${r.injTxt ? `<span class="tag bad">${ic('injury')} ${esc(r.injTxt)}</span>` : ''}</div>` : '<div class="rb-k"><span>לא שיחקת במשחק הזה</span></div>'}
@@ -12832,6 +13165,7 @@ function skillsTab() {
 function tableOptions() {
   const lid = G.tl[G.p.club], o = [['L:' + lid, LDEF[lid].name]];
   for (const c of ['UCL', 'UEL', 'UECL']) if (G.eu[c] && G.eu[c].teams.includes(G.p.club)) o.push(['E:' + c, COMP_NAMES[c]]);
+  if (G.cup) o.push(['C:cup', G.cup.name]);
   if (G.nat.tour) o.push(['N:tour', tourName(G.nat.tour.T)]);
   if (G.nat.q) o.push(['N:q', `מוקדמות ${tourName(G.nat.q.T)}`]);
   if (G.nat.nl) o.push(['N:nl', 'ליגת האומות']);
@@ -12843,7 +13177,7 @@ function tablesTab() {
   const others = LEAGUE_DEFS.filter(L => 'L:' + L.id !== opts[0][0]);
   const euAll = ['UCL', 'UEL', 'UECL'].filter(c => G.eu[c] && !opts.some(o => o[0] === 'E:' + c));
   const [k, v] = sel.split(':');
-  const body = k === 'L' ? leagueTables(v) : k === 'E' ? euroTables(v) : natTables(v);
+  const body = k === 'L' ? leagueTables(v) : k === 'E' ? euroTables(v) : k === 'C' ? cupView() : natTables(v);
   return `<section class="card"><div class="chips">${opts.map(([key, n]) => `<button class="chip" data-a="tsel" data-v="${key}" aria-pressed="${sel === key}">${esc(n)}</button>`).join('')}</div>
   <select aria-label="ליגות ומפעלים נוספים" data-a2="tselect"><option value="">ליגות ומפעלים נוספים…</option>${others.map(L => `<option value="L:${L.id}" ${sel === 'L:' + L.id ? 'selected' : ''}>${esc(L.name)} (${esc(L.country)})</option>`).join('')}${euAll.map(c => `<option value="E:${c}" ${sel === 'E:' + c ? 'selected' : ''}>${COMP_NAMES[c]}</option>`).join('')}</select></section>${body}`;
 }
@@ -12861,7 +13195,28 @@ function euroTables(c) {
   if (stages.length) ko = `<section class="card"><h3>${ic('trophy')} שלב הנוקאאוט</h3>${stages.slice().reverse().map(s => `<div><b class="small">${KO_NAMES[s.st]}</b>${s.ties.map(t => { const done = t.w !== undefined, mine = t.a === G.p.club || t.b === G.p.club; return `<div class="res" style="${mine ? 'color:var(--accent)' : ''}"><span class="xs muted">${done ? 'סיום' : 'בהמשך'}</span><div class="small">${esc(tName(t.a))} ${t.ga}, ${esc(tName(t.b))} ${t.gb}${t.pen ? ' (פנדלים)' : ''}</div><div class="xs">${done ? esc(tName(t.w)) : ''}</div></div>`; }).join('')}</div>`).join('')}${E.champ !== undefined ? `<span class="pill acc">הזוכה: ${esc(tName(E.champ))}</span>` : ''}</section>`;
   const rk = sortIds(E.tab, E.teams, tStr);
   const rows = rk.map((id, i) => ({ pos: i + 1, name: tName(id), rec: E.tab[id], me: id === G.p.club, z: i < 8 ? 'uecl' : i < 24 ? 'po' : '' }));
-  return ko + `<section class="card"><h3>${COMP_NAMES[c]} · שלב הליגה</h3>${tableHTML(rows)}<div class="legend"><span><i style="background:var(--good)"></i>ישירות לשמינית הגמר</span><span><i style="background:color-mix(in srgb, var(--accent) 55%, transparent)"></i>פלייאוף</span></div></section>`;
+  let mine = '';
+  if (E.sched && E.pots && E.teams.includes(G.p.club)) {
+    const me = G.p.club, potOf = t => E.pots.findIndex(P => P.includes(t)) + 1, played = {};
+    for (const r of G.slog) if (r.lbl && r.lbl.startsWith(COMP_NAMES[c] + ' · שלב הליגה')) played[r.lbl] = r;
+    mine = `<section class="card"><h3>${ic('sched')} היריבות שלך בשלב הליגה</h3><div class="xs muted">אתם בדרג ${potOf(me)}. כל קבוצה פוגשת ${c === 'UECL' ? 'יריבה אחת מכל דרג' : 'שתי יריבות מכל דרג, אחת בבית ואחת בחוץ'}, ולא פוגשת קבוצות מהמדינה שלה.</div>${E.sched.map((rd, i) => { const g = rd.find(x => x.includes(me)); if (!g) return ''; const o = g[0] === me ? g[1] : g[0], home = g[0] === me, lr = played[`${COMP_NAMES[c]} · שלב הליגה, משחק ${i + 1}`]; return `<div class="res"><span class="xs muted">משחק ${i + 1}</span><div class="small row">${crest(tName(o), 20)}<span>${esc(tName(o))} · ${home ? 'בית' : 'חוץ'}</span></div><span class="xs">${lr ? `${lr.r[0]}:${lr.r[1]}` : `דרג ${potOf(o)}`}</span></div>`; }).join('')}</section>`;
+  }
+  return mine + ko + `<section class="card"><h3>${COMP_NAMES[c]} · שלב הליגה</h3>${tableHTML(rows)}<div class="legend"><span><i style="background:var(--good)"></i>ישירות לשמינית הגמר</span><span><i style="background:color-mix(in srgb, var(--accent) 55%, transparent)"></i>פלייאוף</span></div></section>`;
+}
+// ---------- הגביע: המצב שלך, הסיבוב הבא, וכל התוצאות ----------
+const CUP_RN = ['שלב 32', 'שמינית גמר', 'רבע גמר', 'חצי גמר', 'גמר'];
+function cupNext() { for (let s = G.slot + (G.slotState ? 1 : 0); s < G.cal.length; s++) for (const a of G.cal[s].a) if (a[0] === 'C') return { t: G.cal[s].t, r: a[1] }; return null; }
+function cupView() {
+  const C = G.cup, me = G.p.club, H = C.hist || [], nx = cupNext();
+  let myLast = null; H.forEach((rd, i) => (rd || []).forEach(t => { if (t.h === me || t.a === me) myLast = { t, i }; }));
+  const alive = C.winner === null && C.alive.includes(me) && !C.out;
+  const status = C.winner !== null ? (C.winner === me ? `${ic('trophy')} זכיתם ב${esc(C.name)}!` : `הזוכה: ${esc(tName(C.winner))}`)
+    : !alive ? `הודחתם ב${CUP_RN[myLast ? myLast.i : 0]}${myLast ? ` (${esc(tName(myLast.t.h))} ${myLast.t.r[0]}, ${esc(tName(myLast.t.a))} ${myLast.t.r[1]}${myLast.t.so ? `, פנדלים ${myLast.t.so[0]}:${myLast.t.so[1]}` : ''})` : ''}.`
+    : nx ? `ממשיכים. הסיבוב הבא: ${CUP_RN[nx.r]}, ${fmtD(nx.t)}. היריבה תיקבע בהגרלה.` : 'ממשיכים בגביע.';
+  const rows = H.map((rd, i) => rd ? { rd, i } : null).filter(Boolean).reverse().map(({ rd, i }) => `<div><b class="small">${CUP_RN[i]}</b>${rd.slice().sort((x, y) => ((y.h === me || y.a === me) - (x.h === me || x.a === me))).map(t => { const mine = t.h === me || t.a === me; return `<div class="res" style="${mine ? 'color:var(--accent);font-weight:700' : ''}"><span class="xs muted">${t.so ? 'פנדלים' : t.pen ? 'פנדלים' : ''}</span><div class="small">${esc(tName(t.h))} ${t.r[0]}, ${esc(tName(t.a))} ${t.r[1]}${t.so ? ` (${t.so[0]}:${t.so[1]})` : ''}</div><div class="xs">${esc(tName(t.w))}</div></div>`; }).join('')}</div>`).join('');
+  const byes = H.length <= 1 && C.byes && C.byes.length ? `<div class="xs muted">${C.byes.includes(me) ? 'הקבוצה שלך פטורה מהסיבוב הראשון.' : ''}</div>` : '';
+  return `<section class="card"><h3>${ic('trophy')} ${esc(C.name)}</h3><p class="small">${status}</p>${byes}<div class="xs muted">${C.alive.length} קבוצות עדיין בגביע. כל סיבוב הוא משחק אחד; בתיקו יש הארכה ופנדלים.</div></section>
+  ${rows ? `<section class="card"><h3>תוצאות</h3>${rows}</section>` : '<section class="card"><p class="small muted">הגביע עוד לא התחיל. הסיבוב הראשון ייקבע בהגרלה.</p></section>'}`;
 }
 function natTables(v) {
   const N = G.nat; const g = v === 'nl' ? N.nl : v === 'q' ? N.q : v === 'y' ? N.y : N.tour && N.tour.g; if (!g) return '';
@@ -12874,17 +13229,28 @@ function natTables(v) {
 
 // ---------- משחקים ----------
 function schedTab() {
-  const lid = G.tl[G.p.club], L = G.lg[lid], up = [];
-  for (let s = G.slot + (G.slotState ? 1 : 0); s < G.cal.length && up.length < 6; s++) {
+  const lid = G.tl[G.p.club], L = G.lg[lid], me = G.p.club, up = [];
+  const opp = (pr) => pr ? { o: pr[0] === me ? pr[1] : pr[0], home: pr[0] === me } : null;
+  for (let s = G.slot + (G.slotState ? 1 : 0); s < G.cal.length && up.length < 8; s++) {
+    const t = G.cal[s].t;
     for (const a of G.cal[s].a) {
-      if (a[0] !== 'L' || a[1] !== lid) continue;
-      const r = a[2];
-      if (LDEF[lid].fmt === 'ISR' && r >= 26) { if (!L.top) { up.push({ t: G.cal[s].t, x: 'פלייאוף (היריבה תיקבע אחרי מחזור 26)' }); continue; } if (L.top.includes(G.p.club)) { const pr = rrPairs(L.top, r - 26).find(p => p.includes(G.p.club)); if (pr) up.push({ t: G.cal[s].t, o: pr[0] === G.p.club ? pr[1] : pr[0], home: pr[0] === G.p.club }); } continue; }
-      const pr = rrPairs(L.ids, r).find(p => p.includes(G.p.club)); if (pr) up.push({ t: G.cal[s].t, o: pr[0] === G.p.club ? pr[1] : pr[0], home: pr[0] === G.p.club, r });
+      if (a[0] === 'L' && a[1] === lid) {
+        const r = a[2];
+        if (LDEF[lid].fmt === 'ISR' && r >= 26) { if (!L.top) { up.push({ t, x: 'פלייאוף (היריבה תיקבע אחרי מחזור 26)', c: LDEF[lid].name }); continue; } const pool = L.top.includes(me) ? L.top : L.bot, rr = L.top.includes(me) ? r - 26 : null; if (rr !== null) { const g = opp(rrPairs(pool, rr).find(p => p.includes(me))); if (g) up.push(Object.assign({ t, c: LDEF[lid].name, n: 'מחזור ' + (r + 1) }, g)); } continue; }
+        const g = opp(rrPairs(L.ids, r).find(p => p.includes(me))); if (g) up.push(Object.assign({ t, c: LDEF[lid].name, n: 'מחזור ' + (r + 1) }, g));
+      } else if (a[0] === 'C') {
+        const C = G.cup; if (C.winner === null && C.alive.includes(me) && !C.out) up.push({ t, c: C.name, x: `${CUP_RN[a[1]]} · יריבה בהגרלה` });
+      } else if (a[0] === 'E') {
+        for (const c of ['UCL', 'UEL', 'UECL']) { const E = G.eu[c]; if (!E || !E.teams.includes(me) || a[1] >= E.md) continue; const g = opp((E.sched ? E.sched[a[1]] : rrPairs(E.order, a[1])).find(p => p.includes(me))); if (g) up.push(Object.assign({ t, c: COMP_NAMES[c], n: 'משחק ' + (a[1] + 1) }, g)); }
+      } else if (a[0] === 'K') {
+        for (const c of ['UCL', 'UEL', 'UECL']) { const E = G.eu[c]; if (!E || !E.ko || E.ko.st !== a[1]) continue; const tie = E.ko.ties.find(x => x.a === me || x.b === me); if (!tie) continue; const o = tie.a === me ? tie.b : tie.a, home = a[1] === 'F' ? null : (a[2] === 0 ? tie.b === me : tie.a === me); up.push({ t, c: COMP_NAMES[c], n: KO_NAMES[a[1]], o, home }); }
+      } else if (a[0] === 'Q') {
+        const q = G.eu.Q.find(x => x.a === me || x.b === me); if (q && G.eu.UCL === null && !G.eu.UEL) { const o = q.a === me ? q.b : q.a, home = a[1] === 0 ? q.a === me : q.b === me; up.push({ t, c: 'מוקדמות ' + COMP_NAMES[q.win], o, home }); }
+      }
     }
   }
   const played = G.slog.slice().reverse();
-  return `<section class="card"><h3>${ic('sched')} משחקי הליגה הבאים</h3>${up.length ? up.map(u => `<div class="res"><span class="xs muted">${fmtD(u.t)}</span><div class="small row">${u.o !== undefined ? `${crest(tName(u.o), 20)}<span>${esc(tName(u.o))} · ${u.home ? 'בית' : 'חוץ'}</span>` : esc(u.x)}</div><span class="xs muted">${u.r !== undefined ? 'מחזור ' + (u.r + 1) : ''}</span></div>`).join('') : '<p class="small muted">אין משחקי ליגה נוספים העונה.</p>'}<div class="xs muted">משחקי גביע ואירופה נקבעים בהגרלה אחרי כל שלב.</div></section>
+  return `<section class="card"><h3>${ic('sched')} המשחקים הבאים</h3>${up.length ? up.map(u => `<div class="res"><span class="xs muted">${fmtD(u.t)}</span><div class="small">${u.o !== undefined ? `<div class="row">${crest(tName(u.o), 20)}<span>${esc(tName(u.o))}${u.home === null ? ' · מגרש ניטרלי' : u.home !== undefined ? ` · ${u.home ? 'בית' : 'חוץ'}` : ''}</span></div>` : esc(u.x)}<div class="xs muted">${esc(u.c || '')}${u.n ? ' · ' + esc(u.n) : ''}</div></div><span></span></div>`).join('') : '<p class="small muted">אין משחקים נוספים העונה.</p>'}<div class="xs muted">בגביע ובנוקאאוט האירופי היריבה נקבעת בהגרלה אחרי כל שלב.</div></section>
   <section class="card"><h3>${ic('check')} תוצאות העונה (${played.length})</h3>${played.length ? played.map(r => { const gf = r.r[r.side], ga = r.r[1 - r.side], w = gf > ga ? 'W' : gf < ga ? 'L' : 'D'; const u = r.u; return `<div class="res"><span class="wdl ${u && u.rt != null ? w : 'U'}">${{ W: 'נ', D: 'ת', L: 'ה' }[w]}</span><div class="small"><b>${esc(r.hn)} ${r.r[0]}, ${esc(r.an)} ${r.r[1]}</b><div class="xs muted">${fmtD(r.t)} · ${esc(r.lbl)}</div></div><div class="xs" style="text-align:left">${u && u.rt != null ? `ציון ${u.rt.toFixed(1)}${u.g ? ` · ${u.g} ש׳` : ''}${u.a ? ` · ${u.a} ב׳` : ''}` : u && u.role ? '<span class="muted">לא שיחקת</span>' : '<span class="muted">פצוע</span>'}</div></div>`; }).join('') : '<p class="small muted">העונה עוד לא התחילה.</p>'}</section>`;
 }
 
@@ -12999,7 +13365,7 @@ function renderMatch() {
     if (!first) { E.sd[i].classList.remove('pop'); void E.sd[i].offsetWidth; E.sd[i].classList.add('pop'); }
   });
   E.live.hidden = L.done;
-  setTxt(E.clock, (L.done ? 'סיום' : L.min === 0 ? 'לפני הפתיחה' : `דקה ${L.min}`) + (L.u.on ? ' · אתה על המגרש' : L.u.inM === null && L.role !== 'start' ? ' · אתה על הספסל' : L.u.inM > L.min ? ' · אתה על הספסל' : ''));
+  setTxt(E.clock, (L.so ? (L.done ? 'סיום, ' : '') + `פנדלים ${L.so.k[0].filter(Boolean).length}:${L.so.k[1].filter(Boolean).length}` : L.done ? 'סיום' : L.min === 0 ? 'לפני הפתיחה' : L.min > 90 ? `הארכה, דקה ${L.min}` : `דקה ${L.min}`) + (L.u.on ? ' · אתה על המגרש' : L.u.inM === null && L.role !== 'start' ? ' · אתה על הספסל' : L.u.inM > L.min ? ' · אתה על הספסל' : ''));
   if (!UI.busy && L.lines.length > VM.n) { E.feed.insertAdjacentHTML('afterbegin', L.lines.slice(VM.n).reverse().map(feedLine).join('')); VM.n = L.lines.length; }
   const showMo = UI.busy ? UI.scFor : (L.cur && !L.cur.fx && !UI.res ? L.cur : null);
   if (showMo) {
@@ -13102,6 +13468,7 @@ document.addEventListener('click', async e => {
     case 'autoEnd': autoEndMatch(); break;
     case 'contMatch': stopTicker(); SC.tok++; UI.live = null; UI.res = null; UI.mv = null; $ov.innerHTML = ''; step(); save(); UI.tab = 'home'; render(); window.scrollTo(0, 0); break;
     case 'hideRes': UI.result = null; render(); break;
+    case 'troOk': if (G.troQ) G.troQ.shift(); save(); { const o = document.getElementById('troov'); if (o) o.remove(); } trophyPop(); break;
     case 'focus': G.p.train.f = v; if (G.p.train.d && SUB_CAT[G.p.train.d] !== v) G.p.train.d = null; save(); render(); break;
     case 'drill': G.p.train.d = G.p.train.d === v ? null : v; save(); render(); break;
     case 'goalPick': if (pickGoal(+v)) { save(); render(); toast('היעד נקבע. בהצלחה!'); } break;

@@ -908,7 +908,24 @@ html, body { overscroll-behavior: none; }
 
 </style>
 <script>window.PWA = true;
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+window.MD_BUILD = 'ac94321879';
+// עדכון שקוף: כשחוזרים לאפליקציה בודקים אם יש גרסה חדשה, ומחליפים אותה ברגע בטוח (לא באמצע משחק). השמירה נשארת.
+(function () {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  let reg = null;
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => { reg = r; }).catch(() => {}));
+  async function check() {
+    const now = Date.now(); if (now - (window.MD_LASTCHK || 0) < 30000) return; window.MD_LASTCHK = now;
+    try {
+      const r = await fetch('version.json?t=' + now, { cache: 'no-store' }); if (!r.ok) return;
+      const v = (await r.json()).build; if (!v || v === window.MD_BUILD) return;
+      if (reg) { try { await reg.update(); } catch (e) { } }
+      window.MD_UPD = v; if (window.mdTryUpdate) window.mdTryUpdate();
+    } catch (e) { }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  addEventListener('focus', check); addEventListener('pageshow', check); setInterval(check, 20 * 60000);
+})();</script>
 </head>
 <body>
 <div id="app"></div>
@@ -12758,8 +12775,19 @@ function trophyPop() {
   el.innerHTML = `<div class="tro-conf" aria-hidden="true">${conf}</div><div class="tro-card"><div class="tro-rays" aria-hidden="true"></div><div class="tro-art">${trophyArt(t.k)}</div><div class="tro-k">${t.k === 'medal' || t.k === 'boot' || t.k === 'ball' || t.k === 'glove' ? 'תואר אישי' : 'זכייה!'}</div><h2>${esc(t.t)}</h2><p>${esc(t.sub)}</p><button class="btn" data-a="troOk">${G.troQ.length > 1 ? 'לזכייה הבאה' : 'איזה כיף!'}</button></div>`;
   document.body.appendChild(el); if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
 }
+// עדכון שקוף: נטען מחדש רק כשלא באמצע משחק, הדמיה, באנר או חלון פתוח
+window.mdTryUpdate = function () {
+  if (!window.MD_UPD) return;
+  const busy = (typeof UI !== 'undefined') && (UI.live || (UI.sim && !UI.sim.done) || UI.confirm) || document.getElementById('troov') || (typeof $sheet !== 'undefined' && $sheet.innerHTML) || (typeof $ov !== 'undefined' && $ov.innerHTML);
+  if (busy) return;
+  try { if (typeof G !== 'undefined' && G) save(); } catch (e) { }
+  try { sessionStorage.setItem('md_tab', (typeof UI !== 'undefined' && UI.tab) || 'home'); } catch (e) { }
+  // מגן מלולאה: אם השרת עוד מגיש את הגרסה הישנה, לא טוענים שוב לאותה גרסה
+  try { if (sessionStorage.getItem('md_upd_try') === window.MD_UPD) { window.MD_UPD = null; return; } sessionStorage.setItem('md_upd_try', window.MD_UPD); } catch (e) { }
+  window.MD_UPD = null; location.reload();
+};
 function render() {
-  setTimeout(trophyPop, 0);
+  setTimeout(trophyPop, 0); if (window.MD_UPD) setTimeout(window.mdTryUpdate, 400);
   document.body.setAttribute('style', clubTheme());
   if (!G) { $app.innerHTML = createScreen(); $sheet.innerHTML = ''; return; }
   if (G.phase === 'prologue') { $app.innerHTML = prologueScreen(); $sheet.innerHTML = ''; return; }
@@ -13523,6 +13551,7 @@ document.addEventListener('input', e => { if (e.target.id === 'nm') UI.create.na
 (function boot() {
   const last = +lsGet(LAST) || 0;
   if (last && lsGet(LKEY(last))) { try { G = deserialize(lsGet(LKEY(last))); UI.slot = last; } catch (e) { G = null; } }
+  try { const t = sessionStorage.getItem('md_tab'); if (t && G) { sessionStorage.removeItem('md_tab'); UI.tab = t; } } catch (e) { }
   if (G) afterLoad(); else render();
   cloudInit();
 })();
